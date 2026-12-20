@@ -89,11 +89,17 @@ def new_node(name: str, path: str) -> dict:
     return {"name": name, "path": path, "children": {}, "files": []}
 
 
+CATEGORY_ORDER = ("aicode", "llm", "ml", "backend", "tools", "notes")
+
+# Keep the skill packages and their GitHub links in their original location.
+CATEGORY_OVERRIDES = {"skills/index.md": ["aicode"]}
+
+
 def add_file(tree: dict, rel_path: str) -> None:
     parts = rel_path.split("/")
     current = tree
     current_path: list[str] = []
-    for part in parts[:-1]:
+    for part in CATEGORY_OVERRIDES.get(rel_path, parts[:-1]):
         current_path.append(part)
         path = "/".join(current_path)
         current = current["children"].setdefault(part, new_node(part, path))
@@ -130,6 +136,8 @@ def build_tree() -> tuple[list[dict], int]:
             add_file(root, md_path.relative_to(REPO_ROOT).as_posix())
 
     children = [finalize_node(child) for _, child in sorted(root["children"].items(), key=lambda item: item[0].lower())]
+    order = {name: i for i, name in enumerate(CATEGORY_ORDER)}
+    children.sort(key=lambda child: order.get(child["name"], len(order)))
     root_files = sorted(root["files"], key=lambda item: item["title"].lower())
     if root_files:
         children.append(

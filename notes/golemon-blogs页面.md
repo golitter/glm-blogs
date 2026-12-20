@@ -166,8 +166,8 @@ src/
 
 ```python
 EXCLUDED_PATHS: set[str] = {
-    "linux/docker",          # 整个目录：该目录下所有 md（任意层级）都不展示
-    "others/某篇草稿.md",     # 单个文件：仅隐藏这一个
+    "tools/docker",          # 整个目录：该目录下所有 md（任意层级）都不展示
+    "notes/某篇草稿.md",     # 单个文件：仅隐藏这一个
 }
 
 INCLUDE_ONLY: dict[str, set[str]] = {

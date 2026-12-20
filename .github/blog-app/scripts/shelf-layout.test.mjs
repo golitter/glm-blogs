@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { shelfLayout } from '../src/lib/shelf-layout.ts';
 
-for (const count of [0, 1, 10, 11, 15, 16, 20, 21, 103]) {
+for (const count of [0, 1, 6, 10, 11, 15, 16, 20, 21, 103]) {
   test(`${count} categories: all visible on growing tiers`, () => {
     const items = Array.from({length: count}, (_, id) => id);
     const layout = shelfLayout(items);
@@ -22,3 +22,9 @@ for (const count of [0, 1, 10, 11, 15, 16, 20, 21, 103]) {
     }
   });
 }
+
+test('six categories form two centered rows of three', () => {
+  const {entries} = shelfLayout(['aicode', 'llm', 'ml', 'backend', 'tools', 'notes']);
+  assert.deepEqual(entries.map(e => e.x), [-2.6, 0, 2.6, -2.6, 0, 2.6]);
+  assert.ok(entries[2].y > entries[3].y);
+});

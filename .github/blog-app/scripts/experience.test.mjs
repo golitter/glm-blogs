@@ -12,6 +12,8 @@ test('routes round trip Chinese, nested paths, reserved query characters and cam
   for (const route of [{view:'category',path:'llm/agent'}, {view:'category',path:'学习/含 空格'}, {view:'search',q:'codex & C++/#'}, {view:'recent'}, {view:'contributions'}, {view:'home',camera:[1,2,3,4,5,6]}]) {
     assert.deepEqual(routes.parseRoute(routes.routeHash(route)), route);
   }
+  assert.equal(routes.parseRoute('#/category/linux/git').path, 'tools/git');
+  assert.equal(routes.parseRoute('#/category/wm').path, 'ml/wm');
   assert.deepEqual(routes.parseRoute('#/category/%broken'), {view:'home'});
   assert.equal(routes.parseRoute('#/recent?camera=NaN,2,3,4,5,6').camera, undefined);
 });

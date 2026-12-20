@@ -22,7 +22,7 @@ export const blogTree = [
   {
     "name": "aicode",
     "path": "aicode",
-    "count": 11,
+    "count": 13,
     "children": [],
     "files": [
       {
@@ -54,6 +54,11 @@ export const blogTree = [
         "change": "modified"
       },
       {
+        "title": "aicodeing ref",
+        "path": "aicode/aicodeing ref.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/aicodeing%20ref.md"
+      },
+      {
         "title": "aicoding agent会话成本管控",
         "path": "aicode/aicoding agent会话成本管控.md",
         "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/aicoding%20agent%E4%BC%9A%E8%AF%9D%E6%88%90%E6%9C%AC%E7%AE%A1%E6%8E%A7.md",
@@ -73,6 +78,13 @@ export const blogTree = [
         "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/hooks%E6%9C%BA%E5%88%B6.md",
         "updatedAt": 1781420968000,
         "change": "added"
+      },
+      {
+        "title": "index",
+        "path": "skills/index.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/skills/index.md",
+        "updatedAt": 1789127425000,
+        "change": "modified"
       },
       {
         "title": "SDD 编程实践",
@@ -105,396 +117,9 @@ export const blogTree = [
     ]
   },
   {
-    "name": "backend",
-    "path": "backend",
-    "count": 32,
-    "children": [
-      {
-        "name": "go",
-        "path": "backend/go",
-        "count": 21,
-        "children": [],
-        "files": [
-          {
-            "title": "Gin框架",
-            "path": "backend/go/Gin框架.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Gin%E6%A1%86%E6%9E%B6.md",
-            "updatedAt": 1777973947000,
-            "change": "modified"
-          },
-          {
-            "title": "Gin框架-获取参数",
-            "path": "backend/go/Gin框架-获取参数.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Gin%E6%A1%86%E6%9E%B6-%E8%8E%B7%E5%8F%96%E5%8F%82%E6%95%B0.md",
-            "updatedAt": 1777973947000,
-            "change": "added"
-          },
-          {
-            "title": "GMP",
-            "path": "backend/go/GMP.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GMP.md",
-            "updatedAt": 1783925673000,
-            "change": "modified"
-          },
-          {
-            "title": "GORM-CRUD查询分页删除批量操作",
-            "path": "backend/go/GORM-CRUD查询分页删除批量操作.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GORM-CRUD%E6%9F%A5%E8%AF%A2%E5%88%86%E9%A1%B5%E5%88%A0%E9%99%A4%E6%89%B9%E9%87%8F%E6%93%8D%E4%BD%9C.md",
-            "updatedAt": 1783496499000,
-            "change": "added"
-          },
-          {
-            "title": "GORM框架",
-            "path": "backend/go/GORM框架.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GORM%E6%A1%86%E6%9E%B6.md",
-            "updatedAt": 1783439395000,
-            "change": "modified"
-          },
-          {
-            "title": "go反射",
-            "path": "backend/go/go反射.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%8F%8D%E5%B0%84.md",
-            "updatedAt": 1782381069000,
-            "change": "modified"
-          },
-          {
-            "title": "go基础",
-            "path": "backend/go/go基础.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%9F%BA%E7%A1%80.md",
-            "updatedAt": 1782138576000,
-            "change": "modified"
-          },
-          {
-            "title": "go基础-error详解",
-            "path": "backend/go/go基础-error详解.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%9F%BA%E7%A1%80-error%E8%AF%A6%E8%A7%A3.md",
-            "updatedAt": 1782542968000,
-            "change": "added"
-          },
-          {
-            "title": "go并发-context详解",
-            "path": "backend/go/go并发-context详解.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-context%E8%AF%A6%E8%A7%A3.md",
-            "updatedAt": 1783773687000,
-            "change": "modified"
-          },
-          {
-            "title": "go并发-select详解",
-            "path": "backend/go/go并发-select详解.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-select%E8%AF%A6%E8%A7%A3.md",
-            "updatedAt": 1782487861000,
-            "change": "added"
-          },
-          {
-            "title": "go并发-sync、atomic",
-            "path": "backend/go/go并发-sync、atomic.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-sync%E3%80%81atomic.md",
-            "updatedAt": 1782469805000,
-            "change": "added"
-          },
-          {
-            "title": "go模块",
-            "path": "backend/go/go模块.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E6%A8%A1%E5%9D%97.md",
-            "updatedAt": 1777706832000,
-            "change": "added"
-          },
-          {
-            "title": "go泛型",
-            "path": "backend/go/go泛型.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E6%B3%9B%E5%9E%8B.md",
-            "updatedAt": 1777468811000,
-            "change": "added"
-          },
-          {
-            "title": "go相关标准库",
-            "path": "backend/go/go相关标准库.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E7%9B%B8%E5%85%B3%E6%A0%87%E5%87%86%E5%BA%93.md",
-            "updatedAt": 1783316792000,
-            "change": "modified"
-          },
-          {
-            "title": "Go类型系统概述",
-            "path": "backend/go/Go类型系统概述.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Go%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%BF%B0.md",
-            "updatedAt": 1781882724000,
-            "change": "added"
-          },
-          {
-            "title": "go通道",
-            "path": "backend/go/go通道.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E9%80%9A%E9%81%93.md",
-            "updatedAt": 1782229892000,
-            "change": "added"
-          },
-          {
-            "title": "testing模块",
-            "path": "backend/go/testing模块.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/testing%E6%A8%A1%E5%9D%97.md",
-            "updatedAt": 1784963360000,
-            "change": "modified"
-          },
-          {
-            "title": "Viper配置管理",
-            "path": "backend/go/Viper配置管理.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Viper%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86.md",
-            "updatedAt": 1783778378000,
-            "change": "added"
-          },
-          {
-            "title": "vscode调试go程序",
-            "path": "backend/go/vscode调试go程序.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/vscode%E8%B0%83%E8%AF%95go%E7%A8%8B%E5%BA%8F.md",
-            "updatedAt": 1777885209000,
-            "change": "added"
-          },
-          {
-            "title": "安装",
-            "path": "backend/go/安装.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/%E5%AE%89%E8%A3%85.md",
-            "updatedAt": 1777706832000,
-            "change": "modified"
-          },
-          {
-            "title": "资料",
-            "path": "backend/go/资料.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/%E8%B5%84%E6%96%99.md",
-            "updatedAt": 1783841012000,
-            "change": "modified"
-          }
-        ]
-      },
-      {
-        "name": "mq",
-        "path": "backend/mq",
-        "count": 1,
-        "children": [],
-        "files": [
-          {
-            "title": "消息队列kafka",
-            "path": "backend/mq/消息队列kafka.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mq/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97kafka.md",
-            "updatedAt": 1789461648000,
-            "change": "modified"
-          }
-        ]
-      },
-      {
-        "name": "mysql",
-        "path": "backend/mysql",
-        "count": 5,
-        "children": [],
-        "files": [
-          {
-            "title": "InnoDB架构与日志",
-            "path": "backend/mysql/InnoDB架构与日志.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/InnoDB%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%97%A5%E5%BF%97.md",
-            "updatedAt": 1783317437000,
-            "change": "added"
-          },
-          {
-            "title": "事务锁与MVCC",
-            "path": "backend/mysql/事务锁与MVCC.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E4%BA%8B%E5%8A%A1%E9%94%81%E4%B8%8EMVCC.md",
-            "updatedAt": 1783317437000,
-            "change": "added"
-          },
-          {
-            "title": "查询语法与索引基础",
-            "path": "backend/mysql/查询语法与索引基础.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E6%9F%A5%E8%AF%A2%E8%AF%AD%E6%B3%95%E4%B8%8E%E7%B4%A2%E5%BC%95%E5%9F%BA%E7%A1%80.md",
-            "updatedAt": 1783317437000,
-            "change": "added"
-          },
-          {
-            "title": "索引原理与执行计划",
-            "path": "backend/mysql/索引原理与执行计划.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E7%B4%A2%E5%BC%95%E5%8E%9F%E7%90%86%E4%B8%8E%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92.md",
-            "updatedAt": 1783317437000,
-            "change": "added"
-          },
-          {
-            "title": "表设计与运维优化",
-            "path": "backend/mysql/表设计与运维优化.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E8%A1%A8%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%BF%90%E7%BB%B4%E4%BC%98%E5%8C%96.md",
-            "updatedAt": 1783317437000,
-            "change": "added"
-          }
-        ]
-      },
-      {
-        "name": "redis",
-        "path": "backend/redis",
-        "count": 3,
-        "children": [],
-        "files": [
-          {
-            "title": "持久化与内存管理",
-            "path": "backend/redis/持久化与内存管理.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E6%8C%81%E4%B9%85%E5%8C%96%E4%B8%8E%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.md",
-            "updatedAt": 1784613901000,
-            "change": "modified"
-          },
-          {
-            "title": "数据类型",
-            "path": "backend/redis/数据类型.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B.md",
-            "updatedAt": 1784549971000,
-            "change": "modified"
-          },
-          {
-            "title": "缓存设计",
-            "path": "backend/redis/缓存设计.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1.md",
-            "updatedAt": 1784543208000,
-            "change": "added"
-          }
-        ]
-      }
-    ],
-    "files": [
-      {
-        "title": "RESTful API",
-        "path": "backend/RESTful API.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/backend/RESTful%20API.md",
-        "updatedAt": 1783930600000,
-        "change": "modified"
-      },
-      {
-        "title": "后端测试分层与压测",
-        "path": "backend/后端测试分层与压测.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/backend/%E5%90%8E%E7%AB%AF%E6%B5%8B%E8%AF%95%E5%88%86%E5%B1%82%E4%B8%8E%E5%8E%8B%E6%B5%8B.md",
-        "updatedAt": 1785228642000,
-        "change": "added"
-      }
-    ]
-  },
-  {
-    "name": "good",
-    "path": "good",
-    "count": 1,
-    "children": [],
-    "files": [
-      {
-        "title": "aicodeing ref",
-        "path": "good/aicodeing ref.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/good/aicodeing%20ref.md",
-        "updatedAt": 1774161377000,
-        "change": "added"
-      }
-    ]
-  },
-  {
-    "name": "linux",
-    "path": "linux",
-    "count": 12,
-    "children": [
-      {
-        "name": "docker",
-        "path": "linux/docker",
-        "count": 1,
-        "children": [],
-        "files": [
-          {
-            "title": "docker安装mongo",
-            "path": "linux/docker/docker安装mongo.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/linux/docker/docker%E5%AE%89%E8%A3%85mongo.md",
-            "updatedAt": 1763439137000,
-            "change": "added"
-          }
-        ]
-      },
-      {
-        "name": "git",
-        "path": "linux/git",
-        "count": 4,
-        "children": [],
-        "files": [
-          {
-            "title": "git冲突处理指南",
-            "path": "linux/git/git冲突处理指南.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/linux/git/git%E5%86%B2%E7%AA%81%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97.md",
-            "updatedAt": 1785664310000,
-            "change": "added"
-          },
-          {
-            "title": "git常用操作指令",
-            "path": "linux/git/git常用操作指令.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/linux/git/git%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4.md",
-            "updatedAt": 1762064056000,
-            "change": "added"
-          },
-          {
-            "title": "git项目大改",
-            "path": "linux/git/git项目大改.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/linux/git/git%E9%A1%B9%E7%9B%AE%E5%A4%A7%E6%94%B9.md",
-            "updatedAt": 1765101743000,
-            "change": "modified"
-          },
-          {
-            "title": "本地仓库连接到github",
-            "path": "linux/git/本地仓库连接到github.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/linux/git/%7F%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93%E8%BF%9E%E6%8E%A5%E5%88%B0github.md"
-          }
-        ]
-      }
-    ],
-    "files": [
-      {
-        "title": "claude+chatglm4.6",
-        "path": "linux/claude+chatglm4.6.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/claude%2Bchatglm4.6.md",
-        "updatedAt": 1764034626000,
-        "change": "modified"
-      },
-      {
-        "title": "Codex连接本地WSL2-SSH教程",
-        "path": "linux/Codex连接本地WSL2-SSH教程.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/Codex%E8%BF%9E%E6%8E%A5%E6%9C%AC%E5%9C%B0WSL2-SSH%E6%95%99%E7%A8%8B.md",
-        "updatedAt": 1784786869000,
-        "change": "modified"
-      },
-      {
-        "title": "github-action博客页面",
-        "path": "linux/github-action博客页面.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/github-action%E5%8D%9A%E5%AE%A2%E9%A1%B5%E9%9D%A2.md",
-        "updatedAt": 1763469168000,
-        "change": "added"
-      },
-      {
-        "title": "linux、windows协同工作注意",
-        "path": "linux/linux、windows协同工作注意.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/linux%E3%80%81windows%E5%8D%8F%E5%90%8C%E5%B7%A5%E4%BD%9C%E6%B3%A8%E6%84%8F.md",
-        "updatedAt": 1763468329000,
-        "change": "added"
-      },
-      {
-        "title": "macos配置zsh",
-        "path": "linux/macos配置zsh.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/macos%E9%85%8D%E7%BD%AEzsh.md",
-        "updatedAt": 1777528541000,
-        "change": "added"
-      },
-      {
-        "title": "tmux常用命令",
-        "path": "linux/tmux常用命令.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/tmux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4.md",
-        "updatedAt": 1784799111000,
-        "change": "added"
-      },
-      {
-        "title": "vscode-ssh免密登录",
-        "path": "linux/vscode-ssh免密登录.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/linux/vscode-ssh%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95.md",
-        "updatedAt": 1762062153000,
-        "change": "added"
-      }
-    ]
-  },
-  {
     "name": "llm",
     "path": "llm",
-    "count": 44,
+    "count": 45,
     "children": [
       {
         "name": "agent",
@@ -837,14 +462,44 @@ export const blogTree = [
         ]
       }
     ],
-    "files": []
+    "files": [
+      {
+        "title": "llm应用相关的简易内容",
+        "path": "llm/llm应用相关的简易内容.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/llm/llm%E5%BA%94%E7%94%A8%E7%9B%B8%E5%85%B3%E7%9A%84%E7%AE%80%E6%98%93%E5%86%85%E5%AE%B9.md"
+      }
+    ]
   },
   {
     "name": "ml",
     "path": "ml",
-    "count": 3,
-    "children": [],
+    "count": 6,
+    "children": [
+      {
+        "name": "wm",
+        "path": "ml/wm",
+        "count": 2,
+        "children": [],
+        "files": [
+          {
+            "title": "LLM到World Model",
+            "path": "ml/wm/LLM到World Model.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/LLM%E5%88%B0World%20Model.md"
+          },
+          {
+            "title": "世界模型入门",
+            "path": "ml/wm/世界模型入门.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%97%A8.md"
+          }
+        ]
+      }
+    ],
     "files": [
+      {
+        "title": "deep unfolding",
+        "path": "ml/deep unfolding.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/ml/deep%20unfolding.md"
+      },
       {
         "title": "pytorch模型训练",
         "path": "ml/pytorch模型训练.md",
@@ -869,83 +524,370 @@ export const blogTree = [
     ]
   },
   {
-    "name": "others",
-    "path": "others",
-    "count": 3,
-    "children": [],
+    "name": "backend",
+    "path": "backend",
+    "count": 32,
+    "children": [
+      {
+        "name": "go",
+        "path": "backend/go",
+        "count": 21,
+        "children": [],
+        "files": [
+          {
+            "title": "Gin框架",
+            "path": "backend/go/Gin框架.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Gin%E6%A1%86%E6%9E%B6.md",
+            "updatedAt": 1777973947000,
+            "change": "modified"
+          },
+          {
+            "title": "Gin框架-获取参数",
+            "path": "backend/go/Gin框架-获取参数.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Gin%E6%A1%86%E6%9E%B6-%E8%8E%B7%E5%8F%96%E5%8F%82%E6%95%B0.md",
+            "updatedAt": 1777973947000,
+            "change": "added"
+          },
+          {
+            "title": "GMP",
+            "path": "backend/go/GMP.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GMP.md",
+            "updatedAt": 1783925673000,
+            "change": "modified"
+          },
+          {
+            "title": "GORM-CRUD查询分页删除批量操作",
+            "path": "backend/go/GORM-CRUD查询分页删除批量操作.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GORM-CRUD%E6%9F%A5%E8%AF%A2%E5%88%86%E9%A1%B5%E5%88%A0%E9%99%A4%E6%89%B9%E9%87%8F%E6%93%8D%E4%BD%9C.md",
+            "updatedAt": 1783496499000,
+            "change": "added"
+          },
+          {
+            "title": "GORM框架",
+            "path": "backend/go/GORM框架.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/GORM%E6%A1%86%E6%9E%B6.md",
+            "updatedAt": 1783439395000,
+            "change": "modified"
+          },
+          {
+            "title": "go反射",
+            "path": "backend/go/go反射.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%8F%8D%E5%B0%84.md",
+            "updatedAt": 1782381069000,
+            "change": "modified"
+          },
+          {
+            "title": "go基础",
+            "path": "backend/go/go基础.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%9F%BA%E7%A1%80.md",
+            "updatedAt": 1782138576000,
+            "change": "modified"
+          },
+          {
+            "title": "go基础-error详解",
+            "path": "backend/go/go基础-error详解.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%9F%BA%E7%A1%80-error%E8%AF%A6%E8%A7%A3.md",
+            "updatedAt": 1782542968000,
+            "change": "added"
+          },
+          {
+            "title": "go并发-context详解",
+            "path": "backend/go/go并发-context详解.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-context%E8%AF%A6%E8%A7%A3.md",
+            "updatedAt": 1783773687000,
+            "change": "modified"
+          },
+          {
+            "title": "go并发-select详解",
+            "path": "backend/go/go并发-select详解.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-select%E8%AF%A6%E8%A7%A3.md",
+            "updatedAt": 1782487861000,
+            "change": "added"
+          },
+          {
+            "title": "go并发-sync、atomic",
+            "path": "backend/go/go并发-sync、atomic.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E5%B9%B6%E5%8F%91-sync%E3%80%81atomic.md",
+            "updatedAt": 1782469805000,
+            "change": "added"
+          },
+          {
+            "title": "go模块",
+            "path": "backend/go/go模块.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E6%A8%A1%E5%9D%97.md",
+            "updatedAt": 1777706832000,
+            "change": "added"
+          },
+          {
+            "title": "go泛型",
+            "path": "backend/go/go泛型.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E6%B3%9B%E5%9E%8B.md",
+            "updatedAt": 1777468811000,
+            "change": "added"
+          },
+          {
+            "title": "go相关标准库",
+            "path": "backend/go/go相关标准库.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E7%9B%B8%E5%85%B3%E6%A0%87%E5%87%86%E5%BA%93.md",
+            "updatedAt": 1783316792000,
+            "change": "modified"
+          },
+          {
+            "title": "Go类型系统概述",
+            "path": "backend/go/Go类型系统概述.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Go%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%BF%B0.md",
+            "updatedAt": 1781882724000,
+            "change": "added"
+          },
+          {
+            "title": "go通道",
+            "path": "backend/go/go通道.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/go%E9%80%9A%E9%81%93.md",
+            "updatedAt": 1782229892000,
+            "change": "added"
+          },
+          {
+            "title": "testing模块",
+            "path": "backend/go/testing模块.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/testing%E6%A8%A1%E5%9D%97.md",
+            "updatedAt": 1784963360000,
+            "change": "modified"
+          },
+          {
+            "title": "Viper配置管理",
+            "path": "backend/go/Viper配置管理.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/Viper%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86.md",
+            "updatedAt": 1783778378000,
+            "change": "added"
+          },
+          {
+            "title": "vscode调试go程序",
+            "path": "backend/go/vscode调试go程序.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/vscode%E8%B0%83%E8%AF%95go%E7%A8%8B%E5%BA%8F.md",
+            "updatedAt": 1777885209000,
+            "change": "added"
+          },
+          {
+            "title": "安装",
+            "path": "backend/go/安装.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/%E5%AE%89%E8%A3%85.md",
+            "updatedAt": 1777706832000,
+            "change": "modified"
+          },
+          {
+            "title": "资料",
+            "path": "backend/go/资料.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/go/%E8%B5%84%E6%96%99.md",
+            "updatedAt": 1783841012000,
+            "change": "modified"
+          }
+        ]
+      },
+      {
+        "name": "mq",
+        "path": "backend/mq",
+        "count": 1,
+        "children": [],
+        "files": [
+          {
+            "title": "消息队列kafka",
+            "path": "backend/mq/消息队列kafka.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mq/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97kafka.md",
+            "updatedAt": 1789461648000,
+            "change": "modified"
+          }
+        ]
+      },
+      {
+        "name": "mysql",
+        "path": "backend/mysql",
+        "count": 5,
+        "children": [],
+        "files": [
+          {
+            "title": "InnoDB架构与日志",
+            "path": "backend/mysql/InnoDB架构与日志.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/InnoDB%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%97%A5%E5%BF%97.md",
+            "updatedAt": 1783317437000,
+            "change": "added"
+          },
+          {
+            "title": "事务锁与MVCC",
+            "path": "backend/mysql/事务锁与MVCC.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E4%BA%8B%E5%8A%A1%E9%94%81%E4%B8%8EMVCC.md",
+            "updatedAt": 1783317437000,
+            "change": "added"
+          },
+          {
+            "title": "查询语法与索引基础",
+            "path": "backend/mysql/查询语法与索引基础.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E6%9F%A5%E8%AF%A2%E8%AF%AD%E6%B3%95%E4%B8%8E%E7%B4%A2%E5%BC%95%E5%9F%BA%E7%A1%80.md",
+            "updatedAt": 1783317437000,
+            "change": "added"
+          },
+          {
+            "title": "索引原理与执行计划",
+            "path": "backend/mysql/索引原理与执行计划.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E7%B4%A2%E5%BC%95%E5%8E%9F%E7%90%86%E4%B8%8E%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92.md",
+            "updatedAt": 1783317437000,
+            "change": "added"
+          },
+          {
+            "title": "表设计与运维优化",
+            "path": "backend/mysql/表设计与运维优化.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mysql/%E8%A1%A8%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%BF%90%E7%BB%B4%E4%BC%98%E5%8C%96.md",
+            "updatedAt": 1783317437000,
+            "change": "added"
+          }
+        ]
+      },
+      {
+        "name": "redis",
+        "path": "backend/redis",
+        "count": 3,
+        "children": [],
+        "files": [
+          {
+            "title": "持久化与内存管理",
+            "path": "backend/redis/持久化与内存管理.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E6%8C%81%E4%B9%85%E5%8C%96%E4%B8%8E%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.md",
+            "updatedAt": 1784613901000,
+            "change": "modified"
+          },
+          {
+            "title": "数据类型",
+            "path": "backend/redis/数据类型.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B.md",
+            "updatedAt": 1784549971000,
+            "change": "modified"
+          },
+          {
+            "title": "缓存设计",
+            "path": "backend/redis/缓存设计.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/backend/redis/%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1.md",
+            "updatedAt": 1784543208000,
+            "change": "added"
+          }
+        ]
+      }
+    ],
     "files": [
       {
-        "title": "golemon-blogs页面",
-        "path": "others/golemon-blogs页面.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/others/golemon-blogs%E9%A1%B5%E9%9D%A2.md",
-        "updatedAt": 1783159794000,
+        "title": "RESTful API",
+        "path": "backend/RESTful API.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/backend/RESTful%20API.md",
+        "updatedAt": 1783930600000,
         "change": "modified"
       },
       {
-        "title": "how read paper",
-        "path": "others/how read paper.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/others/how%20read%20paper.md",
-        "updatedAt": 1763210695000,
+        "title": "后端测试分层与压测",
+        "path": "backend/后端测试分层与压测.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/backend/%E5%90%8E%E7%AB%AF%E6%B5%8B%E8%AF%95%E5%88%86%E5%B1%82%E4%B8%8E%E5%8E%8B%E6%B5%8B.md",
+        "updatedAt": 1785228642000,
         "change": "added"
+      }
+    ]
+  },
+  {
+    "name": "tools",
+    "path": "tools",
+    "count": 12,
+    "children": [
+      {
+        "name": "docker",
+        "path": "tools/docker",
+        "count": 1,
+        "children": [],
+        "files": [
+          {
+            "title": "docker安装mongo",
+            "path": "tools/docker/docker安装mongo.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/docker/docker%E5%AE%89%E8%A3%85mongo.md"
+          }
+        ]
       },
       {
-        "title": "llm应用相关的简易内容",
-        "path": "others/llm应用相关的简易内容.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/others/llm%E5%BA%94%E7%94%A8%E7%9B%B8%E5%85%B3%E7%9A%84%E7%AE%80%E6%98%93%E5%86%85%E5%AE%B9.md",
-        "updatedAt": 1763375722000,
-        "change": "added"
+        "name": "git",
+        "path": "tools/git",
+        "count": 4,
+        "children": [],
+        "files": [
+          {
+            "title": "git冲突处理指南",
+            "path": "tools/git/git冲突处理指南.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%86%B2%E7%AA%81%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97.md"
+          },
+          {
+            "title": "git常用操作指令",
+            "path": "tools/git/git常用操作指令.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4.md"
+          },
+          {
+            "title": "git项目大改",
+            "path": "tools/git/git项目大改.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E9%A1%B9%E7%9B%AE%E5%A4%A7%E6%94%B9.md"
+          },
+          {
+            "title": "本地仓库连接到github",
+            "path": "tools/git/本地仓库连接到github.md",
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/%7F%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93%E8%BF%9E%E6%8E%A5%E5%88%B0github.md"
+          }
+        ]
       }
-    ]
-  },
-  {
-    "name": "research",
-    "path": "research",
-    "count": 1,
-    "children": [],
+    ],
     "files": [
       {
-        "title": "deep unfolding",
-        "path": "research/deep unfolding.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/research/deep%20unfolding.md",
-        "updatedAt": 1783328097000,
-        "change": "added"
-      }
-    ]
-  },
-  {
-    "name": "skills",
-    "path": "skills",
-    "count": 1,
-    "children": [],
-    "files": [
+        "title": "claude+chatglm4.6",
+        "path": "tools/claude+chatglm4.6.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/claude%2Bchatglm4.6.md"
+      },
       {
-        "title": "index",
-        "path": "skills/index.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/skills/index.md",
-        "updatedAt": 1789127425000,
-        "change": "modified"
+        "title": "Codex连接本地WSL2-SSH教程",
+        "path": "tools/Codex连接本地WSL2-SSH教程.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/Codex%E8%BF%9E%E6%8E%A5%E6%9C%AC%E5%9C%B0WSL2-SSH%E6%95%99%E7%A8%8B.md"
+      },
+      {
+        "title": "github-action博客页面",
+        "path": "tools/github-action博客页面.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/github-action%E5%8D%9A%E5%AE%A2%E9%A1%B5%E9%9D%A2.md"
+      },
+      {
+        "title": "linux、windows协同工作注意",
+        "path": "tools/linux、windows协同工作注意.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/linux%E3%80%81windows%E5%8D%8F%E5%90%8C%E5%B7%A5%E4%BD%9C%E6%B3%A8%E6%84%8F.md"
+      },
+      {
+        "title": "macos配置zsh",
+        "path": "tools/macos配置zsh.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/macos%E9%85%8D%E7%BD%AEzsh.md"
+      },
+      {
+        "title": "tmux常用命令",
+        "path": "tools/tmux常用命令.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/tmux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4.md"
+      },
+      {
+        "title": "vscode-ssh免密登录",
+        "path": "tools/vscode-ssh免密登录.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/vscode-ssh%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95.md"
       }
     ]
   },
   {
-    "name": "wm",
-    "path": "wm",
+    "name": "notes",
+    "path": "notes",
     "count": 2,
     "children": [],
     "files": [
       {
-        "title": "LLM到World Model",
-        "path": "wm/LLM到World Model.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/wm/LLM%E5%88%B0World%20Model.md",
-        "updatedAt": 1783005765000,
-        "change": "added"
+        "title": "golemon-blogs页面",
+        "path": "notes/golemon-blogs页面.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/golemon-blogs%E9%A1%B5%E9%9D%A2.md"
       },
       {
-        "title": "世界模型入门",
-        "path": "wm/世界模型入门.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/wm/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%97%A8.md",
-        "updatedAt": 1783007996000,
-        "change": "added"
+        "title": "how read paper",
+        "path": "notes/how read paper.md",
+        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/how%20read%20paper.md"
       }
     ]
   }
@@ -993,4 +935,4 @@ export const recentFiles = [
   }
 ] satisfies RecentFile[];
 export const markdownCount = 110;
-export const updateTime = "2026-11-04 23:06:47";
+export const updateTime = "2026-12-20 23:27:32";

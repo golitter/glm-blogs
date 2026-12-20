@@ -472,7 +472,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   cabinet.entries.forEach(({item: node, x, y, z}, index) => {
     const group = new THREE.Group();
     group.position.set(x, y, z);
-    group.rotation.z = (index % 5 - 2) * .012;
+    group.rotation.z = x * .0075;
     group.userData.name = `${node.name} · ${node.count} 篇`;
     group.userData.book = true;
     group.userData.category = node.path;

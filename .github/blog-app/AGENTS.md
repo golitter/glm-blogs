@@ -34,7 +34,7 @@ Golemon Blogs 的前端：一个 React + Vite 单页应用，扫描整个仓库�
 - **`EXCLUDED_PATHS`**（黑名单）：隐藏整个目录或单个文件
 - **`INCLUDE_ONLY`**（白名单）：某目录下只展示列出的文件
 
-优先级：自动 ≈ 黑名单 > 白名单。详见 [`../../others/golemon-blogs页面.md`](../../others/golemon-blogs页面.md) 的「数据流与内容可见性」一节。
+优先级：自动 ≈ 黑名单 > 白名单。详见 [`../../notes/golemon-blogs页面.md`](../../notes/golemon-blogs页面.md) 的「数据流与内容可见性」一节。
 
 > 关键特性：目录树是从 md 路径反推的——一个目录下若没有任何够格的 md，该目录不会出现。
 
@@ -49,7 +49,7 @@ Golemon Blogs 的前端：一个 React + Vite 单页应用，扫描整个仓库�
 | `src/components/SearchNotebook.tsx` | 搜索窗口的 WebGL 手账封皮（按需加载） |
 | `src/lib/immersive-blog-scene.ts` | Three.js 主场景：书房、分类书架、更新板、射线交互、镜头飞行、滚动书页面板、资源回收 |
 | `src/lib/blog-experience.ts` | 搜索（标题 / 路径 / 拼音 / 首字母）、hash 路由编解码、localStorage 读写、NEW 判定 |
-| `src/lib/shelf-layout.ts` | 书架排布纯函数（每排 5 本，分类变多向上加层） |
+| `src/lib/shelf-layout.ts` | 书架排布纯函数（每排最多 5 本，6 个分类时每排 3 本，分类变多向上加层） |
 | `src/lib/constants.ts` | GitHub / CSDN 链接 |
 | `src/index.css` | 设计 token 与全站样式 |
 | `vite.config.ts` | `base: "./"`（相对路径，GitHub Pages 子路径兼容） |
@@ -73,4 +73,4 @@ Golemon Blogs 的前端：一个 React + Vite 单页应用，扫描整个仓库�
 
 ## 更多文档
 
-- [页面设计与组件 / 内容可见性](../../others/golemon-blogs页面.md)
+- [页面设计与组件 / 内容可见性](../../notes/golemon-blogs页面.md)
