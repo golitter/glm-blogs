@@ -1,76 +1,48 @@
-# AGENTS.md
+# Golemon Blogs 前端维护指南
 
-给在本项目（`.github/blog-app`）工作的 AI agent 的上下文。
+工程位于 `.github/blog-app`，由 React、Vite 和 Three.js 构建，发布到 GitHub Pages 的 `/glm-blogs/` 子路径。[前端 README](README.md) 说明运行、测试和发布步骤，[页面设计与实现](../../notes/golemon-blogs页面.md) 说明界面和数据如何配合。
 
-## 这是什么
+## 工作目录和生成文件
 
-Golemon Blogs 的前端：一个 React + Vite 单页应用，扫描整个仓库的 Markdown，渲染成**全屏 Three.js 三维书房**（分类书架 + 最近更新板 + 三维搜索书页 + 简洁博客降级），部署到 GitHub Pages。**页面内容来自生成的数据，不是写死的。**
+1. 所有 `pnpm` 命令都在 `.github/blog-app` 下运行。仓库根目录没有 `package.json`。
+2. 不要手改 `src/generated/blog-data.ts`。修改笔记或 [generate-blog-data.py](scripts/generate-blog-data.py) 后，在前端目录执行 `python3 scripts/generate-blog-data.py`。也可用 `node scripts/generate-data.mjs` 自动选择 Python 并启用 UTF-8。
+3. `pnpm dev` 不会重新扫描 Markdown。`pnpm build` 通过 `prebuild` 生成数据，再运行 `tsc --noEmit` 和 Vite。代码改动后用它验证类型和构建。
+4. 脚本还会生成 `public/directory.html`，并将 `src/generated/contributions.json` 复制到 `public/contributions.json`。贡献快照由 `pnpm sync:contributions` 更新，普通构建使用已有快照。
 
-## 红线（动手前必读）
+## 目录、书架和最近更新
 
-1. **不要手改 `src/generated/blog-data.ts`**。它是 `scripts/generate-blog-data.py` 生成的。要改内容 / 结构，改 python 脚本，然后重新生成。
-2. **所有 `pnpm` 命令在 `.github/blog-app` 下执行**。仓库根目录没有 `package.json`，在根跑会 `ERR_PNPM_NO_PKG_MANIFEST`。
-3. **`pnpm dev` 不会重新生成数据**。增删改 md 或改了可见性规则后，手动跑 `python3 scripts/generate-blog-data.py` 再刷新。`pnpm build` 的 `prebuild` 会自动跑。
-4. **`pnpm build` 会跑 `tsc --noEmit`**，类型错误和未使用的导入会被拦下。改完用它验证。
+在 [生成脚本](scripts/generate-blog-data.py) 中按相对仓库根目录的路径配置，分隔符使用 `/`。
 
-## 数据管线
-
-```
-仓库 *.md  →  scripts/generate-blog-data.py  →  src/generated/blog-data.ts  →  React 组件
-```
-
-脚本做两件事：
-
-- `build_tree()`：`rglob("*.md")` 按可见性规则过滤，构建目录树 + 文章数
-- `build_recent_files()`：`git log` 取最近改动的前 5 篇
-
-导出：`blogTree` / `recentFiles` / `markdownCount` / `updateTime`。
-
-## 内容可见性规则
-
-在 `scripts/generate-blog-data.py` 的 `is_ignored_rel_path()` + 顶部两个常量：
-
-- **自动排除**：`dist`、任一路径段以 `.` 开头（`.github` / `.claude` / ...）、文件名为 `readme.md`
-- **`EXCLUDED_PATHS`**（黑名单）：隐藏整个目录或单个文件
-- **`INCLUDE_ONLY`**（白名单）：某目录下只展示列出的文件
-
-优先级：自动 ≈ 黑名单 > 白名单。详见 [`../../notes/golemon-blogs页面.md`](../../notes/golemon-blogs页面.md) 的「数据流与内容可见性」一节。
-
-> 关键特性：目录树是从 md 路径反推的——一个目录下若没有任何够格的 md，该目录不会出现。
-
-## 关键文件
-
-| 文件 | 职责 |
+| 任务 | 实现 |
 |---|---|
-| `scripts/generate-blog-data.py` | 扫描 md、生成数据、可见性规则、产出无脚本目录 `public/directory.html`（改内容逻辑改这里） |
-| `src/generated/blog-data.ts` | 生成产物，勿手改 |
-| `src/App.tsx` | 入口，直接渲染 `ImmersiveBlog` |
-| `src/components/ImmersiveBlog.tsx` | 三维博客的 React 壳：顶部快捷导航、搜索窗口（原生输入 + IME 支持）、画质设置、首次引导、随便看看、简洁博客降级 |
-| `src/components/SearchNotebook.tsx` | 搜索窗口的 WebGL 手账封皮（按需加载） |
-| `src/lib/immersive-blog-scene.ts` | Three.js 主场景：书房、分类书架、更新板、射线交互、镜头飞行、滚动书页面板、资源回收 |
-| `src/lib/blog-experience.ts` | 搜索（标题 / 路径 / 拼音 / 首字母）、hash 路由编解码、localStorage 读写、NEW 判定 |
-| `src/lib/shelf-layout.ts` | 书架排布纯函数（每排最多 5 本，6 个分类时每排 3 本，分类变多向上加层） |
-| `src/lib/constants.ts` | GitHub / CSDN 链接 |
-| `src/index.css` | 设计 token 与全站样式 |
-| `vite.config.ts` | `base: "./"`（相对路径，GitHub Pages 子路径兼容） |
+| 选择公开文章 | `is_markdown_file()` 和 `is_ignored_rel_path()` 排除 README、`dist` 和点开头的路径段。`EXCLUDED_PATHS` 隐藏文件或整个目录，`INCLUDE_ONLY` 只保留指定目录中的允许项，不能恢复已排除路径 |
+| 更改分类和顺序 | `CATEGORY_ORDER` 指定 `aicode / llm / ml / backend / tools / notes` 的先后顺序。`CATEGORY_OVERRIDES` 把 `skills/index.md` 放到 `aicode`，保留真实文件路径和 GitHub 链接 |
+| 修改排布 | [shelf-layout.ts](src/lib/shelf-layout.ts) 每层最多五本，六个分类为两排各三本。同步检查 [布局测试](scripts/shelf-layout.test.mjs) |
+| 修改更新板条数 | 同时检查 `build_recent_files()` 中的 `len(rows) >= 5` 与场景的 `recentFiles.slice(0, 5)` |
+| 调整更新标记 | `file_history()` 从 Git 取时间和状态，`updateInfo()` 计算相对时间和 `NEW`。未提交的新增文章没有提交时间 |
 
-## 常见任务
+`build_tree()` 根据可见文章构建目录并递归计算篇数。`blogTree`、`recentFiles` 和 `markdownCount` 通过 `catalog` 传给书房。修改文章时保留这个边界，避免把文章数据打包进场景模块。`updateTime` 是数据生成时间，线上构建时间来自首页的 `build-time` 元数据。
 
-| 任务 | 怎么做 |
+## 按功能定位代码
+
+| 功能 | 文件和注意事项 |
 |---|---|
-| 隐藏某个目录 / 文件 | 改 `EXCLUDED_PATHS`，重跑 python |
-| 某目录只展示指定 md | 改 `INCLUDE_ONLY`，重跑 python |
-| 改页面配色 / 字体 | HTML 层改 `src/index.css`；三维场景内物体配色改 `immersive-blog-scene.ts` 顶部的 `PALETTE` |
-| 改「最近更新」条数 | 同时改 `immersive-blog-scene.ts` 里的 `recentFiles.slice(0, N)` **和** python 的 `len(rows) >= N` |
-| 加顶部导航按钮 | `ImmersiveBlog.tsx` 里 `floating-nav` 一行 |
-| 加场景内可点击入口（如账号卡片） | `immersive-blog-scene.ts` 建 mesh 后包一层 `interactive(...)`；外链放 `lib/constants.ts` |
+| 页面入口与导航 | [App.tsx](src/App.tsx) 按需加载博客或贡献页。[blog-route.ts](src/lib/blog-route.ts) 处理 Hash、镜头参数与旧分类映射。分类改名时检查旧链接 |
+| 快捷导航、画质、简洁博客 | [ImmersiveBlog.tsx](src/components/ImmersiveBlog.tsx) 管理界面、原生输入、快捷键、本地偏好与场景生命周期 |
+| 三维书房 | [immersive-blog-scene.ts](src/lib/immersive-blog-scene.ts) 管理相机、灯光、书页、射线交互和资源释放。新增可点击物件使用 `interactive()`，外链集中在 [constants.ts](src/lib/constants.ts) |
+| 配色和字体 | [index.css](src/index.css) 控制 HTML 界面，场景的 `PALETTE` 控制材质和部分文字颜色。贡献页有独立的 [contributions.css](src/components/contributions.css) |
+| 搜索 | [blog-experience.ts](src/lib/blog-experience.ts) 负责索引、拼音、高亮、更新时间和本地存储。[SearchNotebook.tsx](src/components/SearchNotebook.tsx) 按需加载 [手账场景](src/lib/search-notebook-scene.ts) |
+| 开源贡献 | [Contributions.tsx](src/components/Contributions.tsx) 展示已合并 PR。[contributions.ts](src/lib/contributions.ts) 校验快照并分组。[prepare-contributions.mjs](scripts/prepare-contributions.mjs) 判断是否到期，[sync-contributions.mjs](scripts/sync-contributions.mjs) 执行同步 |
 
-## 改动检查清单
+## 加载和发布
 
-- [ ] 改了 md / 可见性规则 → `python3 scripts/generate-blog-data.py`
-- [ ] 改了代码 → `pnpm build`（tsc + vite 都过）
-- [ ] 生成产物 `blog-data.ts` 已重新生成，不手改
+- [vite.config.ts](vite.config.ts) 使用 `base: "./"`。普通构建使用本站脚本，GitHub Pages 使用 `cdn` 模式。保留贡献页直达时跳过书房预加载的行为。
+- [scene-cdn.mjs](scripts/scene-cdn.mjs) 校验场景文件名与 SHA-384。匹配时预加载固定提交的 jsDelivr 文件，预加载超过 2.4 秒或失败时可回退本站。新构建与已发布文件不符时直接走本站。发布新场景的步骤见 [README](README.md#什么情况下要更新-jsdelivr)。
+- [three-cdn.mjs](scripts/three-cdn.mjs) 从安装的 Three.js 包计算校验值，优先加载 UNPKG，超时为 3.2 秒。书房和搜索手账共用同一引擎。场景与引擎的回退不改变画质。
+- [sw.js](public/sw.js) 仅复用当前作用域内带哈希的本站静态资源。HTML、外站脚本和贡献快照不在此缓存策略内。
 
-## 更多文档
+## 验证
 
-- [页面设计与组件 / 内容可见性](../../notes/golemon-blogs页面.md)
+- 修改笔记或可见性时，重新生成数据，检查目录、文章链接、最近更新及无脚本目录。生成时间也会变化，提交前核对差异。
+- 修改前端时运行 `pnpm test` 和 `pnpm build`。修改加载或缓存时另跑 `pnpm build --mode cdn` 和 `pnpm preview`，按 [回退验证步骤](README.md#验证回退和缓存) 检查实际请求。
+- 修改场景时检查桌面与窄屏取景、书本点击、书页滚动、搜索和返回。比较截图时固定镜头、视口、设备像素比和画质。

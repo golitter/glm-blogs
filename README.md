@@ -12,11 +12,12 @@
   </p>
 </div>
 
-或
+## 找一篇笔记
 
-- 按文件名搜索：`Go to file`
-- 按内容搜索：`Type / to search`
+- [逛书架](https://golitter.github.io/glm-blogs/#/shelf) · [最近更新](https://golitter.github.io/glm-blogs/#/recent) · [纯 HTML 目录](https://golitter.github.io/glm-blogs/directory.html)
+- 在书房按 `⌘ K` 或 `Ctrl K`，用标题、路径、拼音或首字母查找文章。多个关键词用空格分隔。
+- 在 GitHub 仓库里，`Go to file` 可以按文件名查找。要查正文，可用顶部搜索框限定到本仓库，精确短语用双引号包裹。
 
-关键字可以：`keyword`
+## 关于项目
 
-如果中间有空格，请使用 `"key word"`；多个关键词可以用逗号隔开。
+[书房设计与实现](notes/golemon-blogs页面.md) · [本地运行与发布](.github/blog-app/README.md) · [开源贡献](https://golitter.github.io/glm-blogs/#/contributions)
