@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 import { SearchNotebook } from "./SearchNotebook";
 import { blogTree, type BlogFile, type BlogTreeNode } from "@/generated/blog-data";
-import { files, readLocal, writeLocal, searchFiles, suggestions, highlightedParts, warmSearch, type Quality } from "@/lib/blog-experience";
+import { catalog, files, readLocal, writeLocal, searchFiles, suggestions, highlightedParts, warmSearch, type Quality } from "@/lib/blog-experience";
 import { parseRoute, routeHash, type Route } from "@/lib/blog-route";
 import type { createImmersiveBlog } from "@/lib/immersive-blog-scene";
 
@@ -20,12 +20,11 @@ const ResultList = memo(function ResultList({results, query, selected, select, r
 function StaticNode({node}: {node: BlogTreeNode}) {
   return <details><summary>{node.name} <small>{node.count} 篇</small></summary><ul>{node.files.map(file => <li key={file.path}><a href={file.url} target="_blank" rel="noreferrer">{file.title}</a></li>)}</ul>{node.children.map(child => <StaticNode key={child.path} node={child}/>)}</details>;
 }
-// Cache the scene chunk, but start fetching it after React has committed the loading screen. This gives
-// slow connections immediate feedback instead of competing with first paint during module evaluation.
+// Production preloads the scene files. Evaluate them only after the loading screen is mounted.
 let sceneModule: Promise<typeof import("@/lib/immersive-blog-scene")> | null = null;
 function loadScene() { return sceneModule ??= import("@/lib/immersive-blog-scene"); }
 // Workflow builds stamp China time at deploy; local dev falls back to the current Shanghai time.
-const BUILD_TIME = import.meta.env.VITE_BUILD_TIME
+const BUILD_TIME = document.querySelector<HTMLMetaElement>('meta[name="build-time"]')?.content
   ?? new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }).replace(/\//g, "-");
 export function ImmersiveBlog() {
   const host = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null);
@@ -50,6 +49,11 @@ export function ImmersiveBlog() {
   // Pinyin matching and highlighting can touch every result; defer that work so typing stays responsive.
   const deferredQuery = useDeferredValue(query);
   const results = useMemo(() => searchFiles(deferredQuery), [deferredQuery, searchReady]);
+  useEffect(() => {
+    if (!import.meta.env.PROD || !ready || !("serviceWorker" in navigator)) return;
+    // Install after the room is visible. Plain HTTP caching still works if registration is blocked.
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }, [ready]);
   function completeIntro() { if (introCompleted.current) return; introCompleted.current = true; setTour(false); writeLocal("golemon-intro-done", true); }
   // useCallback keeps the identity stable across hover-label re-renders so ResultList's memo holds.
   const remember = useCallback(function remember(value: string) {
@@ -89,7 +93,7 @@ export function ImmersiveBlog() {
     loadScene().then(({createImmersiveBlog}) => {
       if (cancelled) return;
       api.current = createImmersiveBlog(element, {
-        quality, onReady: () => setReady(true), onSearchRequest: openSearch, onInteraction: completeIntro, onHover: setLabel,
+        catalog, quality, onReady: () => setReady(true), onSearchRequest: openSearch, onInteraction: completeIntro, onHover: setLabel,
         onError: () => { setError(true); setSimple(true); },
         onRouteChange: (next, replace = false) => {
           if (applying.current || !api.current) return;

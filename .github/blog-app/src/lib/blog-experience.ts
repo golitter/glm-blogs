@@ -1,4 +1,4 @@
-import { blogTree, type BlogFile, type BlogTreeNode } from "../generated/blog-data";
+import { blogTree, markdownCount, recentFiles, type BlogFile, type BlogTreeNode } from "../generated/blog-data";
 
 export const flatten = (node: BlogTreeNode): BlogFile[] => [...node.files, ...node.children.flatMap(flatten)];
 export const files = blogTree.flatMap(flatten);
@@ -88,3 +88,6 @@ export function updateInfo(file: BlogFile, now = Date.now()) {
   const relative = !Number.isFinite(age) ? "暂无记录" : age < 3600000 ? "刚刚" : age < 86400000 ? `${Math.floor(age / 3600000)} 小时前` : `${days} 天前`;
   return {bucket, relative, isNew: file.change === "added" && age < 7 * 86400000, age};
 }
+
+// Supply the scene with the current catalog without bundling article data into its module graph.
+export const catalog = { blogTree, markdownCount, recentFiles, nodes, flatten, searchFiles, updateInfo };

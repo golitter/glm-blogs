@@ -1,18 +1,18 @@
 .contributions-page {
-  --contribution-ink: #303b30;
-  --contribution-muted: #727b68;
-  --contribution-line: #e2e5da;
+  --contribution-ink: #1c3041;
+  --contribution-muted: #4b6070;
+  --contribution-line: #d2dee6;
   position: fixed;
   inset: 0;
   overflow-y: auto;
-  background: #faf9f4;
+  background: #f6f8f9;
   color: var(--contribution-ink);
   scrollbar-width: thin;
-  scrollbar-color: #bdc7ab #faf9f4;
+  scrollbar-color: #65829b #f6f8f9;
 }
 .contributions-page a { color: inherit; text-decoration: none; }
 .contributions-page a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contributions-page a:focus-visible, .contributions-page button:focus-visible { outline: 2px solid #718653; outline-offset: 4px; border-radius: 3px; }
+.contributions-page a:focus-visible, .contributions-page button:focus-visible { outline: 2px solid #456d8a; outline-offset: 4px; border-radius: 3px; }
 .contributions-site-header, .contributions-content { width: min(100%, 920px); margin: auto; padding-right: 24px; padding-left: 24px; }
 .contributions-site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 26px; }
 .contributions-site-header a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 17px; border: 1px solid transparent; border-radius: 14px; color: var(--blog-nav-ink); font-size: 16px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
@@ -24,22 +24,22 @@
 .contributions-heading { margin-bottom: 30px; }
 .contributions-heading h1 { margin: 0; font-size: 27px; line-height: 1.5; font-weight: 650; letter-spacing: -.03em; }
 .contributions-heading p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; color: var(--contribution-muted); font-size: 13px; line-height: 1.8; }
-.contributions-total { padding: 3px 9px; border-radius: 4px; background: #e5f2e9; color: #2e6b4c; }
+.contributions-total { padding: 3px 9px; border-radius: 4px; background: #e1eee9; color: #265d4e; }
 .contributions-heading strong { font-weight: 700; }
 .contributions-sort { margin: 0 0 13px; color: var(--contribution-muted); font-size: 11px; }
 .contributions-projects { display: grid; gap: 18px; }
-.contribution-project { --project-accent: #24755a; --project-wash: #eaf4ee; --project-line: #c5ddcf; }
-.contribution-project[data-tone="1"] { --project-accent: #376aa6; --project-wash: #edf3fc; --project-line: #c9d9ef; }
-.contribution-project[data-tone="2"] { --project-accent: #86539c; --project-wash: #f3eef9; --project-line: #ddcdef; }
-.contribution-project[data-tone="3"] { --project-accent: #a06b20; --project-wash: #fbf2e5; --project-line: #eed6ad; }
-.contribution-project[data-tone="4"] { --project-accent: #9b526c; --project-wash: #faedf1; --project-line: #eccbd6; }
+.contribution-project { --project-accent: #265d4e; --project-wash: #e6f0eb; --project-line: #bfd6ca; }
+.contribution-project[data-tone="1"] { --project-accent: #285777; --project-wash: #e5eff7; --project-line: #c2d6e3; }
+.contribution-project[data-tone="2"] { --project-accent: #3e5364; --project-wash: #e8edf1; --project-line: #c7d3dc; }
+.contribution-project[data-tone="3"] { --project-accent: #785121; --project-wash: #f6efdf; --project-line: #e6d4b4; }
+.contribution-project[data-tone="4"] { --project-accent: #235862; --project-wash: #e4eff0; --project-line: #bdd6d8; }
 .contribution-project-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 7px 12px; border-left: 3px solid var(--project-accent); border-radius: 3px; background: var(--project-wash); }
 .contribution-project h2 { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
 .contribution-project h2 a { color: var(--project-accent); }
-.contribution-owner { color: #66717a; font-weight: 400; }
+.contribution-owner { color: var(--contribution-muted); font-weight: 400; }
 .contribution-project-numbers { display: flex; align-items: center; gap: 20px; flex: none; color: var(--contribution-muted); }
-.contribution-stars { display: inline-flex; align-items: center; gap: 5px; color: #91651f; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
-.contribution-stars>span:first-child { color: #b58128; font-size: 16px; line-height: 1; }
+.contribution-stars { display: inline-flex; align-items: center; gap: 5px; color: #76501d; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.contribution-stars>span:first-child { color: #8f611f; font-size: 16px; line-height: 1; }
 .contribution-stars>span:last-child { font-size: 11px; }
 .contribution-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; border: 0; border-radius: 4px; padding: 3px 7px; background: #ffffffb3; color: var(--project-accent); font: inherit; font-size: 11px; cursor: pointer; }
 .contribution-toggle:hover { background: #fff; }
@@ -49,11 +49,11 @@
 .contribution-pr-list[hidden] { display: none; }
 .contribution-pr { padding: 7px 0; }
 .contribution-pr h3 { min-width: 0; margin: 0; font-size: 13px; font-weight: 400; line-height: 1.8; }
-.contribution-pr h3 a { display: flex; align-items: baseline; gap: 10px; color: #285f9c; }
+.contribution-pr h3 a { display: flex; align-items: baseline; gap: 10px; color: #285777; }
 .contribution-pr h3 a>span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .contribution-pr-number { flex: 0 0 44px; padding: 0 4px; border-radius: 3px; background: var(--project-wash); color: var(--project-accent); font: 11px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; text-align: center; }
 .contributions-empty { padding: 30px 0; color: var(--contribution-muted); font-size: 14px; line-height: 1.8; }
-.contribution-skip { position: absolute; top: -80px; left: 16px; z-index: 1; padding: 12px; background: #e3ead4; }
+.contribution-skip { position: absolute; top: -80px; left: 16px; z-index: 1; padding: 12px; background: var(--blog-nav-hover); }
 .contribution-skip:focus { top: 12px; }
 @media (max-width: 600px) {
   .contributions-site-header, .contributions-content { padding-right: 20px; padding-left: 20px; }

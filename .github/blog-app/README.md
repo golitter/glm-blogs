@@ -61,6 +61,13 @@ vite.config.ts                   base: "./"（相对路径，兼容 GitHub Pages
 
 [`../workflows/blog-page.yaml`](../workflows/blog-page.yaml) 在 GitHub Actions 上执行 `pnpm install --frozen-lockfile` → 生成数据 → `tsc --noEmit` → `vite build`，发布 `dist/` 到 GitHub Pages。
 
+### 静态资源与缓存
+
+- 构建时间写入首页 HTML。文章目录由 React 传给三维场景，更新笔记时可复用 Three.js、React 和场景脚本。贡献页、搜索手账和拼音词典仍按需下载。
+- 生产版书房首次显示后注册 `./sw.js`。后续访问优先从浏览器 HTTP 缓存读取本站 `assets/` 下文件名带内容哈希的 JS、CSS 和 WebP。浏览器可以自行清理缓存，禁用 Service Worker 时沿用普通 HTTP 缓存。
+- 首页 HTML、无脚本目录、贡献快照及强制刷新遵循服务器和浏览器的缓存规则。更新生效时间仍受首页 HTML 缓存影响。
+- 浏览器图标使用与原 PNG 像素相同的 WebP。替换图标时可运行 `cwebp -lossless -z 9 -exact -metadata all public/blog-icon.png -o src/assets/blog-icon.webp`。
+
 ## 更多文档
 
 - [页面设计与组件 / 内容可见性](../../others/golemon-blogs页面.md)
@@ -113,7 +120,7 @@ GitHub Actions 已配置每五个北京时间自然日更新一次 PR 和 Stars�
 ## 交互与性能
 
 - 首次操作后隐藏引导，localStorage 记录完成状态；快捷导航闲置 4.5 秒淡出，移动、触摸或键盘聚焦恢复。
-- 搜索支持标题、路径、大小写、拼音、首字母与多个关键词，实时统计、高亮、最近六次查询、方向键选择和回车打开；Ctrl/Command+K 打开搜索。拼音字典增加了首屏脚本体积，新增依赖为 pinyin-pro。
+- 搜索支持标题、路径、大小写、拼音、首字母与多个关键词，实时统计、高亮、最近六次查询、方向键选择和回车打开。Ctrl/Command+K 打开搜索，拼音字典由 pinyin-pro 按需加载。
 - Hash 地址支持 `#/category/llm/agent`、`#/recent`、`#/search?q=codex`；镜头位置写入 camera 查询参数且使用 replaceState，不会为每次拖动堆叠历史。分类跳转使用正常历史，支持刷新和后退。
 - 高画质保留阴影、描边、Bloom 和最高 1.7 倍像素比；平衡模式关闭阴影与 Bloom，像素比最高 1.25；节能模式直接渲染、降低圆角与球体分段、关闭抗锯齿，像素比最高 1。手机默认平衡。模式保存在本地，切换时释放旧场景并从 URL 恢复。
 - document.hidden 时取消渲染调度；静止后降低至约 6–12 fps，交互时恢复。具体设备帧率和功耗仍受硬件影响。

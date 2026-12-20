@@ -5,12 +5,12 @@ import { OutlinePass } from "three/addons/postprocessing/OutlinePass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { createRoundedBoxBuilder } from "./rounded-box";
 
-import { blogTree, markdownCount, recentFiles, type BlogFile, type BlogTreeNode } from "@/generated/blog-data";
+import type { BlogFile, BlogTreeNode } from "@/generated/blog-data";
 import { PROFILE_URL, CSDN_URL, REPO_URL } from "@/lib/constants";
 import { shelfLayout } from "@/lib/shelf-layout";
-import { searchFiles, nodes, updateInfo, type Quality } from "@/lib/blog-experience";
+import type { catalog, Quality } from "@/lib/blog-experience";
 import type { Route } from "@/lib/blog-route";
 
 type Interactive = {
@@ -23,6 +23,7 @@ type Interactive = {
 };
 
 type SceneOptions = {
+  catalog: typeof catalog;
   onReady: () => void;
   onSearchRequest: () => void;
   quality: Quality;
@@ -36,21 +37,22 @@ type DirectoryEntry = BlogFile & { folder?: BlogTreeNode };
 type PanelRow = { group: THREE.Group; y: number; halfHeight: number; file: DirectoryEntry; index: number; built: boolean };
 
 const PALETTE = {
-  cream: 0xfffaea,
-  paper: 0xfffdf5,
-  sage: 0xb8d493,
-  sageDark: 0x66844d,
-  gold: 0xd8b969,
-  blush: 0xecc8c3,
-  brown: 0x6b5d4c,
-  ink: "#494338",
+  cream: 0xf4f1e7,
+  paper: 0xfbfaf4,
+  pine: 0x366358,
+  navy: 0x294967,
+  gold: 0xc39d62,
+  slate: 0x527493,
+  walnut: 0x805b42,
+  oak: 0xbb9068,
+  brown: 0x4d3b2d,
+  ink: "#1c3041",
+  muted: "#31475a",
+  ivory: "#fffaf0",
 };
 
-function flattenNode(node: BlogTreeNode): BlogFile[] {
-  return [...node.files, ...node.children.flatMap(flattenNode)];
-}
-
 export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
+  const { blogTree, markdownCount, recentFiles, nodes, flatten, searchFiles, updateInfo } = options.catalog;
   const quality = options.quality;
   const low = quality === "eco";
   const pixelRatio = Math.min(devicePixelRatio, quality === "high" ? 1.7 : low ? 1 : 1.25);
@@ -83,7 +85,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xc9dcd5);
+  scene.background = new THREE.Color(0xc4d3dd);
   const camera = new THREE.PerspectiveCamera(38, host.clientWidth / host.clientHeight, 0.1, 250);
   camera.position.set(0, 8.2, compact.matches ? 31 : 24);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -111,7 +113,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     outline.edgeGlow = 0.35;
     outline.edgeThickness = 1.2;
     outline.visibleEdgeColor.set(0xffe4a0);
-    outline.hiddenEdgeColor.set(0x71865a);
+    outline.hiddenEdgeColor.set(0x446583);
     composer.addPass(outline);
     if (quality === "high") composer.addPass(new UnrealBloomPass(new THREE.Vector2(host.clientWidth, host.clientHeight), 0.06, 0.32, 1.15));
     composer.addPass(new OutputPass());
@@ -160,9 +162,10 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     if (!geometry) { geometry = build(); geometryCache.set(key, geometry); sharedGeometries.add(geometry); }
     return geometry;
   }
+  const roundedBox = createRoundedBoxBuilder();
   function rounded(parent: THREE.Object3D, size: [number, number, number], position: [number, number, number], color: number, radius = 0.12) {
     const segments = low ? 1 : quality === "balanced" || radius <= .16 ? 2 : 4;
-    const geometry = cached(`r:${size.join(",")};${segments};${radius}`, () => new RoundedBoxGeometry(...size, segments, radius));
+    const geometry = cached(`r:${size.join(",")};${segments};${radius}`, () => roundedBox(size, segments, radius));
     return mesh(geometry, toon(color), parent, position);
   }
   // Every sphere in a given quality tier has identical segments, so one unit sphere is reused (scaled per mesh).
@@ -191,10 +194,27 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     }
     const rawLines = text.split("\n");
     let size = canvas.height * (rawLines.length > 1 ? .32 : .64);
-    const font = () => `${options.weight ?? 600} ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+    // The search glyph ⌕ otherwise triggers a slow system-wide font lookup on macOS.
+    const symbolFallback = text.startsWith("⌕") ? ", Menlo" : "";
+    const font = () => `${options.weight ?? 600} ${size}px "Microsoft YaHei", "PingFang SC", sans-serif${symbolFallback}`;
     context.font = font();
-    while (rawLines.some(line => context.measureText(line).width > fit) && size > canvas.height * .24) {
-      size *= .94;
+    const tooWide = () => rawLines.some(line => context.measureText(line).width > fit);
+    if (tooWide()) {
+      // Find the first fitting size on the original 6% scale without measuring each step.
+      const sizes = [size];
+      while (size > canvas.height * .24) {
+        size *= .94;
+        sizes.push(size);
+      }
+      let lo = 1, hi = sizes.length - 1;
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        size = sizes[mid];
+        context.font = font();
+        if (tooWide()) lo = mid + 1;
+        else hi = mid;
+      }
+      size = sizes[lo];
       context.font = font();
     }
     context.textAlign = options.align ?? "center";
@@ -218,7 +238,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
         context.textAlign = "left";
         parts.forEach((part, i) => {
           context.font = i === 1 ? boldFont : font();
-          context.fillStyle = i === 1 ? "#241f16" : options.color ?? PALETTE.ink;
+          context.fillStyle = i === 1 ? "#102941" : options.color ?? PALETTE.ink;
           context.fillText(part, x, y);
           x += widths[i];
         });
@@ -237,6 +257,14 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     plane.userData.textTexture = texture;
     plane.userData.label = text;
     return plane;
+  }
+  function mountDoubleSidedLabel(parent: THREE.Object3D, front: ReturnType<typeof textPlane>) {
+    // Mesh.clone() serializes userData, including the canvas. Both faces can use the same texture.
+    const back = new THREE.Mesh(front.geometry, front.material);
+    back.userData = { ...front.userData };
+    back.position.set(front.position.x, front.position.y, -front.position.z);
+    back.rotation.y = Math.PI;
+    parent.add(front, back);
   }
 
   const interactives: Interactive[] = [];
@@ -257,8 +285,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     return record;
   }
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xc2baa8, 1.5));
-  const sun = new THREE.DirectionalLight(0xfff1d6, 1.8);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc0c4cc, 1.5));
+  const sun = new THREE.DirectionalLight(0xfff5e7, 1.8);
   sun.position.set(-10, 20, 14);
   sun.castShadow = true;
   sun.shadow.mapSize.set(compact.matches ? 1024 : 2048, compact.matches ? 1024 : 2048);
@@ -266,7 +294,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   sun.shadow.bias = -0.0001;
   sun.shadow.normalBias = 0.08;
   scene.add(sun);
-  const fill = new THREE.PointLight(0xbde9d1, 9, 32, 1.6);
+  const fill = new THREE.PointLight(0xc2e1ff, 9, 32, 1.6);
   fill.position.set(9, 9, 10);
   scene.add(fill);
   const rearLight = new THREE.DirectionalLight(0xe5efff, 1.2);
@@ -276,7 +304,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   const world = new THREE.Group();
   scene.add(world);
   // Cloud island and translucent backdrop.
-  const island = mesh(new THREE.CylinderGeometry(12.6, 11.8, 0.8, 64), toon(0xd4dfba), world, [0, -0.5, -1]);
+  const island = mesh(new THREE.CylinderGeometry(12.6, 11.8, 0.8, 64), toon(PALETTE.navy), world, [0, -0.5, -1]);
   island.scale.z = 0.72;
   mesh(new THREE.CylinderGeometry(12.2, 12.2, 0.16, 64), toon(PALETTE.cream), world, [0, -0.02, -1]).scale.z = 0.72;
   for (let i = 0; i < 24; i++) {
@@ -285,8 +313,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   }
   // Architectural arches, open to the sky, frame the miniature room.
   for (const x of [-7.3, 0, 7.3]) {
-    rounded(world, [6.8, 6.8, .5], [x, 3.4, -6], 0x9eb6a0, .12);
-    const arch = mesh(new THREE.TorusGeometry(3.4, .22, 10, 48, Math.PI), toon(PALETTE.cream), world, [x, 6.8, -5.7]);
+    rounded(world, [6.8, 6.8, .5], [x, 3.4, -6], 0x557973, .12);
+    const arch = mesh(cached("arch", () => new THREE.TorusGeometry(3.4, .22, 10, 48, Math.PI)), toon(PALETTE.cream), world, [x, 6.8, -5.7]);
     arch.castShadow = true;
     for (const side of [-1, 1]) rounded(world, [.44, 6.8, .5], [x + side * 3.4, 3.4, -5.7], PALETTE.cream);
     rounded(world, [6.7, .22, .4], [x, 6.75, -5.7], PALETTE.cream);
@@ -294,12 +322,12 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   }
   // Inlaid floor seams make depth and the scale of the room visible.
   for (let z = -5; z <= 5; z += 1.25) {
-    const seam = rounded(world, [18, .015, .035], [0, .09, z], 0xd7ccb5, .005);
+    const seam = rounded(world, [18, .015, .035], [0, .09, z], 0xc5b69f, .005);
     seam.castShadow = false;
   }
-  const rug = mesh(new THREE.CylinderGeometry(4.9, 4.9, .035, 64), toon(0xb6c9a1), world, [0, .12, 2.4]);
+  const rug = mesh(new THREE.CylinderGeometry(4.9, 4.9, .035, 64), toon(0x687c89), world, [0, .12, 2.4]);
   rug.scale.z = .63;
-  const rugTrim = mesh(new THREE.TorusGeometry(4.65, .035, 8, 96), toon(PALETTE.cream), world, [0, .15, 2.4]);
+  const rugTrim = mesh(new THREE.TorusGeometry(4.65, .035, 8, 96), toon(0xb5b9ad), world, [0, .15, 2.4]);
   rugTrim.rotation.x = -Math.PI / 2;
   rugTrim.scale.y = .63;
   function plant(x: number, z: number, scale = 1) {
@@ -307,11 +335,11 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     pot.position.set(x, .1, z);
     pot.scale.setScalar(scale);
     world.add(pot);
-    mesh(cached("pot", () => new THREE.CylinderGeometry(.53, .37, .85, 24)), toon(PALETTE.blush), pot, [0, .43, 0]);
+    mesh(cached("pot", () => new THREE.CylinderGeometry(.53, .37, .85, 24)), toon(PALETTE.slate), pot, [0, .43, 0]);
     mesh(cached("pot-rim", () => new THREE.CylinderGeometry(.48, .48, .06, 24)), toon(PALETTE.brown), pot, [0, .86, 0]);
     for (let i = 0; i < 8; i++) {
       const a = i * 2.4;
-      const leaf = sphere(pot, [Math.cos(a) * .4, 1.3 + i * .13, Math.sin(a) * .4], [.2, .68, .13], i % 2 ? 0x789768 : 0xa6c182);
+      const leaf = sphere(pot, [Math.cos(a) * .4, 1.3 + i * .13, Math.sin(a) * .4], [.2, .68, .13], i % 2 ? 0x32604c : 0x749267);
       leaf.rotation.set(Math.sin(a) * .55, a, Math.cos(a) * .55);
     }
   }
@@ -324,12 +352,12 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   // The rear of the room has its own timber panels, trim and maker's plaque.
   for (const x of [-7.3, 0, 7.3]) {
     for (let offset = -3; offset <= 3; offset += .75) {
-      rounded(world, [.035, 6.3, .06], [x + offset, 3.4, -6.28], 0x7e9b82, .01);
+      rounded(world, [.035, 6.3, .06], [x + offset, 3.4, -6.28], 0x395b58, .01);
     }
     for (const y of [.35, 6.5]) rounded(world, [6.8, .18, .14], [x, y, -6.32], PALETTE.cream, .035);
   }
   const rearPlaque = rounded(world, [5, 1.5, .18], [0, 4.6, -6.4], PALETTE.cream);
-  const rearSignature = textPlane("Golemon Blogs", 4.5, .7, {color: "#566d43"});
+  const rearSignature = textPlane("Golemon Blogs", 4.5, .7, {color: PALETTE.ink});
   rearSignature.position.z = -.11;
   rearSignature.rotation.y = Math.PI;
   rearPlaque.add(rearSignature);
@@ -337,23 +365,23 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   const bulbMaterial = new THREE.MeshBasicMaterial({color: 0xffe6ac});
   for (const x of [-10, 10]) {
     rounded(world, [.07, 3, .07], [x, 10, -3.6], PALETTE.gold, .02);
-    mesh(cached("lampshade", () => new THREE.ConeGeometry(.8, .65, 32, 1, true)), toon(PALETTE.sage), world, [x, 8.3, -3.6]);
+    mesh(cached("lampshade", () => new THREE.ConeGeometry(.8, .65, 32, 1, true)), toon(PALETTE.pine), world, [x, 8.3, -3.6]);
     mesh(cached("bulb", () => new THREE.SphereGeometry(.19, 16, 12)), bulbMaterial, world, [x, 8.05, -3.6]);
   }
   // The balloon and its tether share the room's coordinates, attached to the right lamp post.
   const repoBalloon = new THREE.Group();
   repoBalloon.position.set(10, 9, -3.6);
   world.add(repoBalloon);
-  // Matte fabric panels echo the cream arches and sage book covers.
+  // Matte fabric panels echo the cream arches and navy book covers.
   const balloonCenter = new THREE.Vector3(1.55, 2.15, 0);
   for (let panelIndex = 0; panelIndex < 12; panelIndex++) {
     const panelGeometry = new THREE.SphereGeometry(1, 3, 12, panelIndex * Math.PI / 6, Math.PI / 6);
-    const fabric = mesh(panelGeometry, toon(panelIndex % 3 === 0 ? 0xb6c99d : 0xeee5c9), repoBalloon, balloonCenter.toArray() as [number,number,number]);
+    const fabric = mesh(panelGeometry, toon(panelIndex % 3 === 0 ? PALETTE.navy : PALETTE.cream), repoBalloon, balloonCenter.toArray() as [number,number,number]);
     fabric.scale.set(1.12, 1.36, 1.02);
   }
-  mesh(new THREE.ConeGeometry(.12, .19, 8), toon(PALETTE.sage), repoBalloon, [1.55,.75,0]);
+  mesh(new THREE.ConeGeometry(.12, .19, 8), toon(PALETTE.pine), repoBalloon, [1.55,.75,0]);
   for (const sign of [-1,1]) {
-    const ribbon = sphere(repoBalloon,[1.55 + sign * .17,.7,.12],[.22,.11,.07],PALETTE.sage);
+    const ribbon = sphere(repoBalloon,[1.55 + sign * .17,.7,.12],[.22,.11,.07],PALETTE.pine);
     ribbon.rotation.z = sign * .35;
   }
   const tether = new THREE.CatmullRomCurve3([
@@ -365,14 +393,14 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   tie.rotation.x = Math.PI / 2;
   // Links are actual hanging tags below the balloon, not buttons pasted on its skin.
   for (const x of [1.05,2.05]) {
-    mesh(new THREE.CylinderGeometry(.018,.018,1.18,5),goldMaterial,repoBalloon,[x,.08,.12]);
+    mesh(cached("balloon-string", () => new THREE.CylinderGeometry(.018, .018, 1.18, 5)), goldMaterial, repoBalloon, [x, .08, .12]);
   }
   for (const [label,url,y] of [["GitHub 仓库",REPO_URL,.27],["Issues 留言",`${REPO_URL}/issues`,-.3]] as const) {
     const link = new THREE.Group(); link.position.set(1.55,y,.16); link.userData.name = label; repoBalloon.add(link);
-    rounded(link,[2.08,.47,.14],[0,0,0],label.startsWith("GitHub") ? PALETTE.paper : 0xd4dfba,.09);
-    for (const side of [1,-1]) {
-      const text = textPlane(label,1.8,.32,{color:"#53633d",weight:600}); text.position.z = side * .08; text.rotation.y = side === 1 ? 0 : Math.PI; link.add(text);
-    }
+    rounded(link,[2.08,.47,.14],[0,0,0],label.startsWith("GitHub") ? PALETTE.paper : 0xe3c999,.09);
+    const text = textPlane(label, 1.8, .32, { color: PALETTE.ink, weight: 600 });
+    text.position.z = .08;
+    mountDoubleSidedLabel(link, text);
     interactive(link, () => window.open(url,"_blank","noopener,noreferrer"));
   }  const garlandPoints = Array.from({length: 33}, (_, i) => new THREE.Vector3(-10 + i * .625, 10.9 - Math.sin(i / 32 * Math.PI) * 1.2, -5.1));
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(garlandPoints), 48, .025, 5, false), goldMaterial, world, [0, 0, 0]);
@@ -383,21 +411,13 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
 
   // World title and fully 3D navigation plaques.
   const titleBoard = rounded(world, [10.8, 2.1, .35], [0, Math.max(11.7, cabinet.height + 1.8), -5.4], PALETTE.paper, .18);
-  const title = textPlane("Golemon Blogs", 9.8, 1.05, { weight: 700, color: "#566d43" });
+  const title = textPlane("Golemon Blogs", 9.8, 1.05, { weight: 700, color: PALETTE.ink });
   title.position.set(0, .4, .19);
-  titleBoard.add(title);
-  const backTitle = textPlane("Golemon Blogs", 9.8, 1.05, {weight: 700, color: "#566d43"});
-  backTitle.position.set(0, .4, -.19);
-  backTitle.rotation.y = Math.PI;
-  titleBoard.add(backTitle);
-  const description = textPlane("记录大模型、智能体与系统工程相关的学习与实践。", 9.8, .48, { weight: 600, color: "#687a51" });
+  mountDoubleSidedLabel(titleBoard, title);
+  const description = textPlane("记录大模型、智能体与系统工程相关的学习与实践。", 9.8, .48, { weight: 600, color: "#315268" });
   description.position.set(0, -.24, .2);
-  titleBoard.add(description);
-  const backDescription = description.clone();
-  backDescription.position.z = -.2;
-  backDescription.rotation.y = Math.PI;
-  titleBoard.add(backDescription);
-  const subtitle = textPlane(`${markdownCount} 篇笔记 · 拖动环绕 360° · 点击书本阅读`, 8.3, .32, { weight: 400, color: "#998d71", emphasis: `${markdownCount} 篇笔记` });
+  mountDoubleSidedLabel(titleBoard, description);
+  const subtitle = textPlane(`${markdownCount} 篇笔记 · 拖动环绕 360° · 点击书本阅读`, 8.3, .32, { weight: 400, color: PALETTE.muted, emphasis: `${markdownCount} 篇笔记` });
   subtitle.position.set(0, -.72, .2);
   titleBoard.add(subtitle);
 
@@ -431,22 +451,22 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   shelf.position.set(-7.1, .35, -2.5);
   shelf.rotation.y = .08;
   world.add(shelf);
-  rounded(shelf, [8.4, cabinet.height, .45], [0, cabinet.height / 2, -.65], 0xcbb991, .15);
-  rounded(shelf, [7.9, cabinet.height - .45, .32], [0, cabinet.height / 2, -.39], 0xf5eedb, .12);
+  rounded(shelf, [8.4, cabinet.height, .45], [0, cabinet.height / 2, -.65], 0x9c7656, .15);
+  rounded(shelf, [7.9, cabinet.height - .45, .32], [0, cabinet.height / 2, -.39], 0xebdfcd, .12);
   // Full-depth side panels, projecting shelves and brass feet read as furniture.
   for (const x of [-4.12, 4.12]) {
-    rounded(shelf, [.28, cabinet.height, 1.35], [x, cabinet.height / 2, -.04], 0xb8a37a, .06);
+    rounded(shelf, [.28, cabinet.height, 1.35], [x, cabinet.height / 2, -.04], PALETTE.walnut, .06);
     rounded(shelf, [.32, .32, 1.3], [x, -.1, -.04], PALETTE.gold, .05);
   }
-  for (const y of cabinet.boards) rounded(shelf, [8.65, .22, 1.5], [0, y, .04], 0xb8a37a, .06);
+  for (const y of cabinet.boards) rounded(shelf, [8.65, .22, 1.5], [0, y, .04], PALETTE.walnut, .06);
   for (const y of cabinet.boards) {
-    rounded(shelf, [8.05, .15, .15], [0, y, -.92], 0xb8a37a, .025);
+    rounded(shelf, [8.05, .15, .15], [0, y, -.92], PALETTE.walnut, .025);
     for (const x of [-3.85, 3.85]) sphere(shelf, [x, y, -1.02], [.055, .055, .025], PALETTE.gold);
   }
   const shelfContents = new THREE.Group();
   shelf.add(shelfContents);
-  const bookColors = [0xb9d594, 0xe9c4bd, 0xe6cf89, 0xc9b9d9, 0xaecfd1, 0xc6c5b5];
-  const shelfHeader = textPlane(`知识目录 · ${blogTree.length} 个分类`, 6.8, .55, {color: "#5e754a"});
+  const bookColors = [PALETTE.navy, PALETTE.pine, 0x874d35, 0x404959, 0x236071, 0x64623e];
+  const shelfHeader = textPlane(`知识目录 · ${blogTree.length} 个分类`, 6.8, .55, {color: PALETTE.ink});
   shelfHeader.position.set(0, cabinet.height - .48, .2);
   shelfContents.add(shelfHeader);
   cabinet.entries.forEach(({item: node, x, y, z}, index) => {
@@ -457,12 +477,12 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     group.userData.book = true;
     group.userData.category = node.path;
     shelfContents.add(group);
-    const categoryFiles = flattenNode(node);
+    const categoryFiles = flatten(node);
     const updatedAt = Math.max(0, ...categoryFiles.map(file => file.updatedAt ?? 0));
     const age = updatedAt ? Date.now() - updatedAt : Infinity;
     const color = new THREE.Color(bookColors[index % bookColors.length]);
-    if (age < 7 * 86400000) color.lerp(new THREE.Color(0xfff5c4), .22);
-    else if (age > 90 * 86400000) color.lerp(new THREE.Color(0xc6c5b5), .27);
+    if (age < 7 * 86400000) color.lerp(new THREE.Color(0xbf8842), .22);
+    else if (age > 90 * 86400000) color.lerp(new THREE.Color(0x404d5b), .27);
     const thickness = .48 + Math.min(.55, Math.log2(node.count + 1) * .09);
     // Front cover stays aligned; the paper block grows backwards with content.
     rounded(group, [1.25, 2.3, thickness], [0, 0, (.65 - thickness) / 2], color.getHex(), .11);
@@ -471,7 +491,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     signal.userData.beacon = true;
     if (categoryFiles.some(file => updateInfo(file).isNew)) {
       rounded(group, [.19, .44, .05], [.35, 1.05, .39], PALETTE.gold, .02);
-      const flag = textPlane("NEW", .28, .13, {color:"#5e673b"}); flag.position.set(.35, 1.13, .43); group.add(flag);
+      const flag = textPlane("NEW", .28, .13, {color:PALETTE.ink}); flag.position.set(.35, 1.13, .43); group.add(flag);
     }
     rounded(group, [.055, 2.06, .42], [.625, 0, 0], PALETTE.paper, .01);
     for (const y of [-.95, -.9, .9, .95]) rounded(group, [1.05, .018, .66], [0, y, 0], PALETTE.cream, .004);
@@ -479,10 +499,10 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     rounded(group, [1.08, .16, .69], [0, -.77, .01], PALETTE.gold, .03);
     // Long English category names get two lines on the cloth cover.
     const bookName = node.name.length > 8 ? node.name.replace(/[-_]/g, "\n") : node.name;
-    const name = textPlane(bookName, 1.08, .75, { weight: 700, color: "#4f4a3f" });
+    const name = textPlane(bookName, 1.08, .75, { weight: 700, color: PALETTE.ivory });
     name.position.set(0, .12, .34);
     group.add(name);
-    const count = textPlane(`${node.count} 篇`, .9, .35, { weight: 500, color: "#75694f" });
+    const count = textPlane(`${node.count} 篇`, .9, .35, { weight: 500, color: PALETTE.ivory });
     count.position.set(0, -.52, .35);
     group.add(count);
     interactive(group, () => { directoryStack.length = 0; openDirectory(node); });
@@ -493,13 +513,13 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   board.position.set(7.2, .65, -2.6);
   board.rotation.y = -.08;
   world.add(board);
-  rounded(board, [8.1, 7.45, .52], [0, 3.65, -.55], 0xb7a178, .18);
-  rounded(board, [7.55, 6.9, .24], [0, 3.65, -.24], 0xece3c9, .12);
-  rounded(board, [7.55, 6.9, .16], [0, 3.65, -.88], 0xd8c49e, .12);
-  for (const x of [-2.8, 2.8]) rounded(board, [.25, 7, .22], [x, 3.6, -1.03], 0xa48c66, .04);
-  const backBrace = rounded(board, [6.6, .23, .2], [0, 3.6, -1.15], 0xb7a178, .04);
+  rounded(board, [8.1, 7.45, .52], [0, 3.65, -.55], PALETTE.walnut, .18);
+  rounded(board, [7.55, 6.9, .24], [0, 3.65, -.24], 0xe5dfd1, .12);
+  rounded(board, [7.55, 6.9, .16], [0, 3.65, -.88], 0xb28b61, .12);
+  for (const x of [-2.8, 2.8]) rounded(board, [.25, 7, .22], [x, 3.6, -1.03], 0x6d452d, .04);
+  const backBrace = rounded(board, [6.6, .23, .2], [0, 3.6, -1.15], PALETTE.walnut, .04);
   backBrace.rotation.z = .65;
-  const updateHeader = textPlane("最近更新", 6.7, .7, { weight: 700, color: "#75654b" });
+  const updateHeader = textPlane("最近更新", 6.7, .7, { weight: 700, color: PALETTE.ink });
   updateHeader.position.set(0, 6.85, -.08);
   board.add(updateHeader);
   recentFiles.slice(0, 5).forEach((file, index) => {
@@ -507,13 +527,13 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     group.position.set(0, 5.65 - index * 1.14, .02 + index * .025);
     group.rotation.z = (index % 2 ? 1 : -1) * .018;
     board.add(group);
-    rounded(group, [6.75, .92, .18], [0, 0, 0], index === 0 ? 0xf3e4b8 : PALETTE.paper, .12);
-    sphere(group, [-2.95, 0, .13], [.19, .19, .08], index === 0 ? PALETTE.sage : PALETTE.blush);
+    rounded(group, [6.75, .92, .18], [0, 0, 0], index === 0 ? 0xf3dfb6 : PALETTE.paper, .12);
+    sphere(group, [-2.95, 0, .13], [.19, .19, .08], index === 0 ? PALETTE.pine : PALETTE.slate);
     const label = textPlane(file.title, 4.9, .48, { weight: 600, align: "left" });
     label.position.set(-.15, .13, .11);
     group.add(label);
     const info = updateInfo(file);
-    const date = textPlane(`${info.relative} · ${file.change === "added" ? "新增" : "修改"}${info.isNew ? " · NEW" : ""}`, 5.7, .28, { weight: 400, align: "left", color: "#8a806d" });
+    const date = textPlane(`${info.relative} · ${file.change === "added" ? "新增" : "修改"}${info.isNew ? " · NEW" : ""}`, 5.7, .28, { weight: 400, align: "left", color: PALETTE.muted });
     date.position.set(.15, -.25, .115);
     group.add(date);
     interactive(group, () => window.open(file.url, "_blank", "noopener,noreferrer"));
@@ -523,21 +543,21 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   const desk = new THREE.Group();
   desk.position.set(0, .15, .7);
   world.add(desk);
-  rounded(desk, [8.2, .38, 3.4], [0, 1.45, 0], 0xd7c29b, .16);
-  rounded(desk, [7.9, .15, 3.2], [0, 1.68, 0], PALETTE.cream, .12);
-  for (const x of [-3.35, 3.35]) for (const z of [-1.15, 1.15]) rounded(desk, [.22, 1.45, .22], [x, .7, z], 0xb7a17b, .06);
+  rounded(desk, [8.2, .38, 3.4], [0, 1.45, 0], PALETTE.walnut, .16);
+  rounded(desk, [7.9, .15, 3.2], [0, 1.68, 0], PALETTE.oak, .12);
+  for (const x of [-3.35, 3.35]) for (const z of [-1.15, 1.15]) rounded(desk, [.22, 1.45, .22], [x, .7, z], 0x394955, .06);
   for (let i = 0; i < 3; i++) {
-    rounded(desk, [1.5, .18, 1.05], [-2.55, 1.9 + i * .22, .3], [PALETTE.sage, PALETTE.blush, PALETTE.gold][i], .05).rotation.y = (i - 1) * .15;
+    rounded(desk, [1.5, .18, 1.05], [-2.55, 1.9 + i * .22, .3], [PALETTE.navy, PALETTE.gold, PALETTE.pine][i], .05).rotation.y = (i - 1) * .15;
   }
   const bird = new THREE.Group();
   bird.position.set(0, 2.55, -.35);
   desk.add(bird);
   sphere(bird, [0, 0, 0], [.86, .94, .72], PALETTE.cream);
-  sphere(bird, [-.68, -.1, .02], [.27, .48, .38], 0xeee2c9).rotation.z = -.38;
-  sphere(bird, [.68, -.1, .02], [.27, .48, .38], 0xeee2c9).rotation.z = .38;
+  sphere(bird, [-.68, -.1, .02], [.27, .48, .38], 0xd4d8d5).rotation.z = -.38;
+  sphere(bird, [.68, -.1, .02], [.27, .48, .38], 0xd4d8d5).rotation.z = .38;
   for (const x of [-.27, .27]) {
-    sphere(bird, [x, .18, .66], [.07, .09, .04], 0x584c40);
-    sphere(bird, [x * 1.35, -.04, .66], [.12, .065, .035], 0xe9beb3);
+    sphere(bird, [x, .18, .66], [.07, .09, .04], 0x203445);
+    sphere(bird, [x * 1.35, -.04, .66], [.12, .065, .035], 0xdac7ac);
   }
   const beak = mesh(new THREE.ConeGeometry(.13, .24, 4), toon(PALETTE.gold), bird, [0, .03, .79]);
   beak.rotation.x = Math.PI / 2;
@@ -545,8 +565,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   bow.position.set(.52, .72, .2);
   bow.rotation.z = -.22;
   bird.add(bow);
-  sphere(bow, [-.18, 0, 0], [.28, .18, .11], PALETTE.sage);
-  sphere(bow, [.18, 0, 0], [.28, .18, .11], PALETTE.sage);
+  sphere(bow, [-.18, 0, 0], [.28, .18, .11], PALETTE.pine);
+  sphere(bow, [.18, 0, 0], [.28, .18, .11], PALETTE.pine);
   sphere(bow, [0, 0, .05], [.1, .1, .08], PALETTE.gold);
   let birdJumpAt = -Infinity;
   bird.userData.name = "小鸟 · 点击跳一跳";
@@ -556,8 +576,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   searchConsole.position.set(0, 1.95, 1.95);
   searchConsole.rotation.x = -.2;
   desk.add(searchConsole);
-  rounded(searchConsole, [4.8, 1.2, .34], [0, 0, 0], PALETTE.sage, .2);
-  const searchLabel = textPlane("⌕  点击搜索全部笔记", 4.25, .72, { weight: 600, background: "#faffee", border: "#d7e2bf" });
+  rounded(searchConsole, [4.8, 1.2, .34], [0, 0, 0], PALETTE.navy, .2);
+  const searchLabel = textPlane("⌕  点击搜索全部笔记", 4.25, .72, { weight: 600, color: PALETTE.ivory, background: "#273f53", border: "#63798a" });
   searchLabel.position.z = .2;
   searchConsole.add(searchLabel);
   interactive(searchConsole, () => { directoryStack.length = 0; showSearch(searchQuery); options.onSearchRequest(); });
@@ -566,12 +586,12 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
   profile.position.set(3.05, 2.75, .15);
   profile.rotation.y = -.2;
   desk.add(profile);
-  rounded(profile, [2.15, 2.5, .28], [0, 0, 0], PALETTE.blush, .16);
-  const profileText = textPlane("GOLEMON\nGitHub", 1.8, .85, { weight: 700, color: "#66564b", background: "#fff8ed" });
+  rounded(profile, [2.15, 2.5, .28], [0, 0, 0], PALETTE.navy, .16);
+  const profileText = textPlane("GOLEMON\nGitHub", 1.8, .85, { weight: 700, color: PALETTE.ink, background: "#faf5e8" });
   profileText.position.z = .16;
   profile.add(profileText);
   interactive(profile, () => window.open(PROFILE_URL, "_blank", "noopener,noreferrer"));
-  const csdn = rounded(desk, [1.8, .55, .2], [3.05, 1.98, .35], PALETTE.sage);
+  const csdn = rounded(desk, [1.8, .55, .2], [3.05, 1.98, .35], 0xe3c999);
   const csdnLabel = textPlane("CSDN", 1.5, .35);
   csdnLabel.position.z = .12;
   csdn.add(csdnLabel);
@@ -667,8 +687,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     const group = new THREE.Group();
     group.position.set(x, y, .55);
     parent.add(group);
-    rounded(group, [width, .68, .22], [0, 0, 0], PALETTE.sageDark, .16);
-    const text = textPlane(label, width - .2, .42, { weight: 600, color: "#fffdf5" });
+    rounded(group, [width, .68, .22], [0, 0, 0], PALETTE.navy, .16);
+    const text = textPlane(label, width - .2, .42, { weight: 600, color: PALETTE.ivory });
     text.position.z = .13;
     group.add(text);
     interactive(group, action, true);
@@ -686,7 +706,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     const portrait = compact.matches;
     panelPortrait = portrait;
     panel.position.y = portrait ? 6 : 5;
-    rounded(panel, [portrait ? 7.25 : 14.8, portrait ? 10.3 : 8.8, .42], [0, 0, 0], 0xc9b78e, .26);
+    rounded(panel, [portrait ? 7.25 : 14.8, portrait ? 10.3 : 8.8, .42], [0, 0, 0], PALETTE.navy, .26);
     if (portrait) {
       rounded(panel, [6.85, 9.85, .25], [0, 0, .32], PALETTE.paper, .18);
     } else {
@@ -696,10 +716,10 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
       rightPage.rotation.y = -.035;
       rounded(panel, [.28, 8.05, .48], [0, 0, .34], PALETTE.gold, .06);
     }
-    const heading = textPlane(`${titleText} · ${files.length} 项`, portrait ? 5.15 : 6.1, .7, { weight: 700, color: "#61754c" });
+    const heading = textPlane(`${titleText} · ${files.length} 项`, portrait ? 5.15 : 6.1, .7, { weight: 700, color: PALETTE.ink });
     heading.position.set(portrait ? -.45 : -3.55, portrait ? 4.25 : 3.55, .61);
     panel.add(heading);
-    const hint = textPlane("上下滑动查阅", portrait ? 1.5 : 3, .36, {color: "#8c7a5b"});
+    const hint = textPlane("上下滑动查阅", portrait ? 1.5 : 3, .36, {color: PALETTE.muted});
     hint.position.set(portrait ? 2.4 : 4.6, portrait ? 4.2 : 3.5, .61);
     panel.add(hint);
     listTop = portrait ? 3.65 : 3;
@@ -714,11 +734,11 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
       new THREE.Plane(new THREE.Vector3(0, 1, 0), -panel.position.y - listBottom),
     ];
     if (scrollLimit > 0) {
-      rounded(panel, [.06, listTop - listBottom, .05], [portrait ? 3.26 : 7.07, (listTop + listBottom) / 2, .59], 0xd5d5bc, .02);
-      scrollThumb = rounded(panel, [.13, .7, .08], [portrait ? 3.26 : 7.07, listTop - .35, .64], PALETTE.sageDark, .035);
+      rounded(panel, [.06, listTop - listBottom, .05], [portrait ? 3.26 : 7.07, (listTop + listBottom) / 2, .59], 0xc2ced6, .02);
+      scrollThumb = rounded(panel, [.13, .7, .08], [portrait ? 3.26 : 7.07, listTop - .35, .64], PALETTE.navy, .035);
     }
     if (!files.length) {
-      const empty = textPlane("没有找到相关笔记\n试试其他关键词吧", portrait ? 5.8 : 10, 1.5, {color: "#6c765b"});
+      const empty = textPlane("没有找到相关笔记\n试试其他关键词吧", portrait ? 5.8 : 10, 1.5, {color: PALETTE.muted});
       empty.position.set(0, .5, .6);
       panel.add(empty);
     }
@@ -738,7 +758,7 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
       row.built = true;
       const {file, index} = row;
       const group = row.group;
-      rounded(group, [portrait ? 6.15 : 6.25, portrait ? 1.08 : .92, .16], [0, 0, 0], index % 2 ? 0xf7f2e4 : 0xeef3e2, .12);
+      rounded(group, [portrait ? 6.15 : 6.25, portrait ? 1.08 : .92, .16], [0, 0, 0], index % 2 ? 0xf7f2e4 : 0xe4edf3, .12);
       const rowText = textPlane(`${index + 1}. ${file.title}`, portrait ? 5.55 : 5.65, .5, { weight: 600, align: "left" });
       rowText.position.z = .1;
       group.add(rowText);
@@ -955,7 +975,8 @@ export function createImmersiveBlog(host: HTMLElement, options: SceneOptions) {
     if (birdJumping || birdWasJumping) renderer.shadowMap.needsUpdate = true;
     birdWasJumping = birdJumping;
     if (movingCamera) {
-      const step = 1 - Math.pow(1 - .075, elapsed / (1000 / 60));
+      // Start at the requested view so orbit controls work on the first frame. Animate later trips.
+      const step = ready ? 1 - Math.pow(1 - .075, elapsed / (1000 / 60)) : 1;
       camera.position.lerp(desiredPosition, step);
       controls.target.lerp(desiredTarget, step);
       camera.lookAt(controls.target);
