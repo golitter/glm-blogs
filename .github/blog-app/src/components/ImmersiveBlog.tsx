@@ -20,9 +20,16 @@ const ResultList = memo(function ResultList({results, query, selected, select, r
 function StaticNode({node}: {node: BlogTreeNode}) {
   return <details><summary>{node.name} <small>{node.count} 篇</small></summary><ul>{node.files.map(file => <li key={file.path}><a href={file.url} target="_blank" rel="noreferrer">{file.title}</a></li>)}</ul>{node.children.map(child => <StaticNode key={child.path} node={child}/>)}</details>;
 }
-// Production preloads the scene files. Evaluate them only after the loading screen is mounted.
-let sceneModule: Promise<typeof import("@/lib/immersive-blog-scene")> | null = null;
-function loadScene() { return sceneModule ??= import("@/lib/immersive-blog-scene"); }
+type SceneModule = typeof import("@/lib/immersive-blog-scene");
+declare global {
+  interface Window { __blogScene?: () => Promise<SceneModule | null> }
+}
+// Keep the local import independent so a failed CDN request cannot poison its module URL.
+let sceneModule: Promise<SceneModule> | undefined;
+async function importScene() {
+  return (await window.__blogScene?.()) ?? import("@/lib/immersive-blog-scene");
+}
+function loadScene() { return sceneModule ??= importScene(); }
 // Workflow builds stamp China time at deploy; local dev falls back to the current Shanghai time.
 const BUILD_TIME = document.querySelector<HTMLMetaElement>('meta[name="build-time"]')?.content
   ?? new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }).replace(/\//g, "-");

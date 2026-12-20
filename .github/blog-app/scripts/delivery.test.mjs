@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "vite";
+import { sceneCdnTags } from "./scene-cdn.mjs";
 
 test("publishing a timestamp or a new article preserves unchanged bundles", async t => {
   const original = process.env.VITE_BUILD_TIME;
@@ -28,7 +29,7 @@ test("publishing a timestamp or a new article preserves unchanged bundles", asyn
     });
     const html = output.find(file => file.fileName === "index.html").source;
     assert.ok(html.includes(time));
-    assert.ok(!html.includes("unpkg.com"), "the default build stays same-origin");
+    assert.doesNotMatch(html, /unpkg\.com|cdn\.jsdelivr\.net/, "the default build stays same-origin");
     const scripts = output.filter(file => file.type === "chunk");
     return new Map(scripts.map(script => [script.name, script.fileName]));
   }
@@ -71,6 +72,58 @@ test("the Pages build pins both Three modules and retains a lazy same-origin fal
     assert.equal(links[index].href, "https://unpkg.com/three@" + version + "/build/" + name);
     assert.equal(links[index].integrity, "sha384-" + createHash("sha384").update(bytes).digest("base64"));
   }
+});
+
+test("the Pages scene uses one verified jsDelivr module or the current local build", async () => {
+  const { output } = await build({ mode: "cdn", logLevel: "error", build: { write: false } });
+  const html = output.find(file => file.fileName === "index.html").source;
+  const scene = output.find(file => file.type === "chunk" && file.name === "immersive-blog-scene");
+  assert.ok(output.some(file => file.type === "chunk" && file.dynamicImports.includes(scene.fileName)));
+  assert.deepEqual(sceneCdnTags({ ...scene, code: scene.code + "// changed" }), []);
+  const local = JSON.stringify(scene.fileName);
+  if (!sceneCdnTags(scene).length) {
+    // The next unpublished scene must still get the original same-origin preload.
+    assert.ok(html.includes(local));
+    assert.ok(!html.includes("cdn.jsdelivr.net"));
+    return;
+  }
+  assert.ok(!html.includes(local), "don't preload both copies");
+  const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(match => match[1].includes("cdn.jsdelivr.net"))[1];
+  function boot(hash, supported = true) {
+    const tags = [], window = {};
+    let expire;
+    runInNewContext(source, {
+      window, location: { hash }, HTMLScriptElement: { supports: () => supported },
+      document: {
+        createElement: () => ({ relList: { supports: () => true }, integrity: "" }),
+        head: { appendChild: tag => tags.push(tag) },
+      },
+      setTimeout(callback) { expire = callback; }, clearTimeout() {},
+    });
+    return { tags, window, timeout: () => expire() };
+  }
+  const direct = boot("#/contributions");
+  assert.equal(direct.tags.length, 1, "no room download on contributions");
+  const loading = direct.window.__blogScene();
+  const [map, link] = direct.tags;
+  assert.equal(map.type, "importmap");
+  assert.match(link.href, /^https:\/\/cdn\.jsdelivr\.net\/gh\/golitter\/glm-blogs@[0-9a-f]{40}\//);
+  assert.ok(link.href.endsWith("/" + scene.fileName));
+  assert.equal(link.integrity, "sha384-" + createHash("sha384").update(scene.code).digest("base64"));
+  const { imports, integrity } = JSON.parse(map.textContent);
+  assert.equal(integrity[link.href], link.integrity);
+  for (const file of scene.imports) {
+    assert.equal(imports[new URL("../" + file, link.href).href], "./" + file);
+  }
+  link.onerror();
+  assert.equal(await loading, null);
+  const slow = boot("#/");
+  assert.equal(slow.tags.length, 2, "the room preload starts before React");
+  slow.timeout();
+  slow.tags[1].onload();
+  assert.equal(await slow.window.__blogScene(), null, "a late response cannot replace the fallback");
+  assert.equal(boot("#/", false).window.__blogScene, undefined);
 });
 
 test("only hashed assets in the blog scope may use a stale HTTP cache entry", async () => {

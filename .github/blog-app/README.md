@@ -26,7 +26,7 @@ node scripts/generate-data.mjs
 ## 构建
 
 ```bash
-pnpm build --mode cdn  # 与 GitHub Pages 一致，优先从 UNPKG 加载 Three.js
+pnpm build --mode cdn  # 与 GitHub Pages 一致，启用 Three.js 和书房场景的 CDN 加载
 pnpm build             # 仅使用本站资源
 ```
 
@@ -71,7 +71,11 @@ vite.config.ts                   base: "./"（相对路径，兼容 GitHub Pages
 
 ### Three.js 加载与回退
 
-线上只从 UNPKG 加载 Three.js 核心模块与渲染模块。构建时从已安装的 `three` 包读取精确版本，并计算两个文件的 SHA-384 校验值。连接失败、校验失败或等待超过 3.2 秒时，浏览器改用本站同版本的 Three.js，画质设置保持不变。直接打开贡献页不会访问 UNPKG。
+线上从 UNPKG 加载 Three.js 核心模块与渲染模块。构建时从已安装的 `three` 包读取精确版本，并计算两个文件的 SHA-384 校验值。连接失败、校验失败或等待超过 3.2 秒时，浏览器改用本站同版本的 Three.js。
+
+书房场景优先从 jsDelivr 加载，React、共享模块和 Three.js 加载器仍由本站提供。浏览器不支持导入映射、场景下载超过 2.4 秒、校验或导入失败时，页面会使用本站的同一份场景脚本。两条路径使用相同的画质设置。直接打开贡献页不会请求书房场景和 Three.js。
+
+更新场景时，先执行 `pnpm build --mode cdn`，把 `dist/assets/immersive-blog-scene-*.js` 和许可说明发布到独立资源分支 `codex/blog-scene-cdn`，保留 `assets/` 路径。核对 jsDelivr 返回的文件后，更新 [scene-cdn.mjs](scripts/scene-cdn.mjs) 中的完整提交号、文件名和 SHA-384 校验值。若新构建的文件名或内容与已发布版本不符，构建会自动保留本站预加载，避免使用旧场景。
 
 ## 更多文档
 

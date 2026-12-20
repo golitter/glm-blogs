@@ -56,7 +56,9 @@ export const blogTree = [
       {
         "title": "aicodeing ref",
         "path": "aicode/aicodeing ref.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/aicodeing%20ref.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/aicodeing%20ref.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "aicoding agent会话成本管控",
@@ -466,7 +468,9 @@ export const blogTree = [
       {
         "title": "llm应用相关的简易内容",
         "path": "llm/llm应用相关的简易内容.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/llm/llm%E5%BA%94%E7%94%A8%E7%9B%B8%E5%85%B3%E7%9A%84%E7%AE%80%E6%98%93%E5%86%85%E5%AE%B9.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/llm/llm%E5%BA%94%E7%94%A8%E7%9B%B8%E5%85%B3%E7%9A%84%E7%AE%80%E6%98%93%E5%86%85%E5%AE%B9.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       }
     ]
   },
@@ -484,12 +488,16 @@ export const blogTree = [
           {
             "title": "LLM到World Model",
             "path": "ml/wm/LLM到World Model.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/LLM%E5%88%B0World%20Model.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/LLM%E5%88%B0World%20Model.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           },
           {
             "title": "世界模型入门",
             "path": "ml/wm/世界模型入门.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%97%A8.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%97%A8.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           }
         ]
       }
@@ -498,7 +506,9 @@ export const blogTree = [
       {
         "title": "deep unfolding",
         "path": "ml/deep unfolding.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/ml/deep%20unfolding.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/ml/deep%20unfolding.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "pytorch模型训练",
@@ -802,7 +812,9 @@ export const blogTree = [
           {
             "title": "docker安装mongo",
             "path": "tools/docker/docker安装mongo.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/docker/docker%E5%AE%89%E8%A3%85mongo.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/docker/docker%E5%AE%89%E8%A3%85mongo.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           }
         ]
       },
@@ -815,17 +827,23 @@ export const blogTree = [
           {
             "title": "git冲突处理指南",
             "path": "tools/git/git冲突处理指南.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%86%B2%E7%AA%81%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%86%B2%E7%AA%81%E5%A4%84%E7%90%86%E6%8C%87%E5%8D%97.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           },
           {
             "title": "git常用操作指令",
             "path": "tools/git/git常用操作指令.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           },
           {
             "title": "git项目大改",
             "path": "tools/git/git项目大改.md",
-            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E9%A1%B9%E7%9B%AE%E5%A4%A7%E6%94%B9.md"
+            "url": "https://github.com/golitter/glm-blogs/blob/master/tools/git/git%E9%A1%B9%E7%9B%AE%E5%A4%A7%E6%94%B9.md",
+            "updatedAt": 1797780660000,
+            "change": "added"
           },
           {
             "title": "本地仓库连接到github",
@@ -839,37 +857,51 @@ export const blogTree = [
       {
         "title": "claude+chatglm4.6",
         "path": "tools/claude+chatglm4.6.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/claude%2Bchatglm4.6.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/claude%2Bchatglm4.6.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "Codex连接本地WSL2-SSH教程",
         "path": "tools/Codex连接本地WSL2-SSH教程.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/Codex%E8%BF%9E%E6%8E%A5%E6%9C%AC%E5%9C%B0WSL2-SSH%E6%95%99%E7%A8%8B.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/Codex%E8%BF%9E%E6%8E%A5%E6%9C%AC%E5%9C%B0WSL2-SSH%E6%95%99%E7%A8%8B.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "github-action博客页面",
         "path": "tools/github-action博客页面.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/github-action%E5%8D%9A%E5%AE%A2%E9%A1%B5%E9%9D%A2.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/github-action%E5%8D%9A%E5%AE%A2%E9%A1%B5%E9%9D%A2.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "linux、windows协同工作注意",
         "path": "tools/linux、windows协同工作注意.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/linux%E3%80%81windows%E5%8D%8F%E5%90%8C%E5%B7%A5%E4%BD%9C%E6%B3%A8%E6%84%8F.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/linux%E3%80%81windows%E5%8D%8F%E5%90%8C%E5%B7%A5%E4%BD%9C%E6%B3%A8%E6%84%8F.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "macos配置zsh",
         "path": "tools/macos配置zsh.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/macos%E9%85%8D%E7%BD%AEzsh.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/macos%E9%85%8D%E7%BD%AEzsh.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "tmux常用命令",
         "path": "tools/tmux常用命令.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/tmux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/tmux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "vscode-ssh免密登录",
         "path": "tools/vscode-ssh免密登录.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/vscode-ssh%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/tools/vscode-ssh%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       }
     ]
   },
@@ -882,57 +914,61 @@ export const blogTree = [
       {
         "title": "golemon-blogs页面",
         "path": "notes/golemon-blogs页面.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/golemon-blogs%E9%A1%B5%E9%9D%A2.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/golemon-blogs%E9%A1%B5%E9%9D%A2.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       },
       {
         "title": "how read paper",
         "path": "notes/how read paper.md",
-        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/how%20read%20paper.md"
+        "url": "https://github.com/golitter/glm-blogs/blob/master/notes/how%20read%20paper.md",
+        "updatedAt": 1797780660000,
+        "change": "added"
       }
     ]
   }
 ] satisfies BlogTreeNode[];
 export const recentFiles = [
   {
-    "title": "AI自进化与RSI：从Coding Agent理解递归自我改进",
-    "path": "llm/theory/AI自进化与RSI：从Coding Agent理解递归自我改进.md",
-    "url": "https://github.com/golitter/glm-blogs/blob/master/llm/theory/AI%E8%87%AA%E8%BF%9B%E5%8C%96%E4%B8%8ERSI%EF%BC%9A%E4%BB%8ECoding%20Agent%E7%90%86%E8%A7%A3%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B.md",
-    "date": "2026-10-16 23:22",
-    "updatedAt": 1792164149000,
+    "title": "aicodeing ref",
+    "path": "aicode/aicodeing ref.md",
+    "url": "https://github.com/golitter/glm-blogs/blob/master/aicode/aicodeing%20ref.md",
+    "date": "2026-12-20 23:31",
+    "updatedAt": 1797780660000,
     "change": "added"
   },
   {
-    "title": "Jev",
-    "path": "llm/agent/Jev.md",
-    "url": "https://github.com/golitter/glm-blogs/blob/master/llm/agent/Jev.md",
-    "date": "2026-09-26 19:07",
-    "updatedAt": 1790420859000,
-    "change": "modified"
-  },
-  {
-    "title": "消息队列kafka",
-    "path": "backend/mq/消息队列kafka.md",
-    "url": "https://github.com/golitter/glm-blogs/blob/master/backend/mq/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97kafka.md",
-    "date": "2026-09-15 16:40",
-    "updatedAt": 1789461648000,
-    "change": "modified"
-  },
-  {
-    "title": "20260912agent思考",
-    "path": "llm/agent/20260912agent思考.md",
-    "url": "https://github.com/golitter/glm-blogs/blob/master/llm/agent/20260912agent%E6%80%9D%E8%80%83.md",
-    "date": "2026-09-12 14:42",
-    "updatedAt": 1789195341000,
+    "title": "llm应用相关的简易内容",
+    "path": "llm/llm应用相关的简易内容.md",
+    "url": "https://github.com/golitter/glm-blogs/blob/master/llm/llm%E5%BA%94%E7%94%A8%E7%9B%B8%E5%85%B3%E7%9A%84%E7%AE%80%E6%98%93%E5%86%85%E5%AE%B9.md",
+    "date": "2026-12-20 23:31",
+    "updatedAt": 1797780660000,
     "change": "added"
   },
   {
-    "title": "index",
-    "path": "skills/index.md",
-    "url": "https://github.com/golitter/glm-blogs/blob/master/skills/index.md",
-    "date": "2026-09-11 19:50",
-    "updatedAt": 1789127425000,
-    "change": "modified"
+    "title": "deep unfolding",
+    "path": "ml/deep unfolding.md",
+    "url": "https://github.com/golitter/glm-blogs/blob/master/ml/deep%20unfolding.md",
+    "date": "2026-12-20 23:31",
+    "updatedAt": 1797780660000,
+    "change": "added"
+  },
+  {
+    "title": "LLM到World Model",
+    "path": "ml/wm/LLM到World Model.md",
+    "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/LLM%E5%88%B0World%20Model.md",
+    "date": "2026-12-20 23:31",
+    "updatedAt": 1797780660000,
+    "change": "added"
+  },
+  {
+    "title": "世界模型入门",
+    "path": "ml/wm/世界模型入门.md",
+    "url": "https://github.com/golitter/glm-blogs/blob/master/ml/wm/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%97%A8.md",
+    "date": "2026-12-20 23:31",
+    "updatedAt": 1797780660000,
+    "change": "added"
   }
 ] satisfies RecentFile[];
 export const markdownCount = 110;
-export const updateTime = "2026-12-20 23:27:32";
+export const updateTime = "2026-12-20 23:38:12";
