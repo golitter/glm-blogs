@@ -26,7 +26,8 @@ node scripts/generate-data.mjs
 ## 构建
 
 ```bash
-pnpm build          # = prebuild(自动跑 python 生成数据) + tsc --noEmit + vite build
+pnpm build --mode cdn  # 与 GitHub Pages 一致，优先从 UNPKG 加载 Three.js
+pnpm build             # 仅使用本站资源
 ```
 
 产物在 `dist/`。运行 `pnpm preview`，通过终端显示的本地 HTTP 地址预览，不能直接双击 HTML 文件。生成数据的启动脚本自动选择 Python 命令并开启 UTF-8，兼容 Windows 与 Linux。
@@ -59,7 +60,7 @@ vite.config.ts                   base: "./"（相对路径，兼容 GitHub Pages
 
 ## 部署
 
-[`../workflows/blog-page.yaml`](../workflows/blog-page.yaml) 在 GitHub Actions 上执行 `pnpm install --frozen-lockfile` → 生成数据 → `tsc --noEmit` → `vite build`，发布 `dist/` 到 GitHub Pages。
+[`../workflows/blog-page.yaml`](../workflows/blog-page.yaml) 在 GitHub Actions 上安装依赖、生成数据并运行测试和类型检查，然后通过 `vite build --mode cdn` 构建并发布 `dist/` 到 GitHub Pages。
 
 ### 静态资源与缓存
 
@@ -67,6 +68,10 @@ vite.config.ts                   base: "./"（相对路径，兼容 GitHub Pages
 - 生产版书房首次显示后注册 `./sw.js`。后续访问优先从浏览器 HTTP 缓存读取本站 `assets/` 下文件名带内容哈希的 JS、CSS 和 WebP。浏览器可以自行清理缓存，禁用 Service Worker 时沿用普通 HTTP 缓存。
 - 首页 HTML、无脚本目录、贡献快照及强制刷新遵循服务器和浏览器的缓存规则。更新生效时间仍受首页 HTML 缓存影响。
 - 浏览器图标使用与原 PNG 像素相同的 WebP。替换图标时可运行 `cwebp -lossless -z 9 -exact -metadata all public/blog-icon.png -o src/assets/blog-icon.webp`。
+
+### Three.js 加载与回退
+
+线上只从 UNPKG 加载 Three.js 核心模块与渲染模块。构建时从已安装的 `three` 包读取精确版本，并计算两个文件的 SHA-384 校验值。连接失败、校验失败或等待超过 3.2 秒时，浏览器改用本站同版本的 Three.js，画质设置保持不变。直接打开贡献页不会访问 UNPKG。
 
 ## 更多文档
 

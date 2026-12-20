@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig, type Plugin } from "vite";
+import { threeCdn } from "./scripts/three-cdn.mjs";
 
 // A deployment changes the timestamp, even when the JS is byte-for-byte identical.
 function buildStamp(): Plugin {
@@ -54,9 +55,9 @@ const preloadRoom: Plugin = {
   },
 };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: "./",
-  plugins: [react(), tailwindcss(), buildStamp(), preloadRoom],
+  plugins: [react(), tailwindcss(), buildStamp(), preloadRoom, mode === "cdn" && threeCdn()],
   build: {
     rolldownOptions: {
       output: {
@@ -75,4 +76,4 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-});
+}));

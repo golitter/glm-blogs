@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
@@ -27,6 +28,7 @@ test("publishing a timestamp or a new article preserves unchanged bundles", asyn
     });
     const html = output.find(file => file.fileName === "index.html").source;
     assert.ok(html.includes(time));
+    assert.ok(!html.includes("unpkg.com"), "the default build stays same-origin");
     const scripts = output.filter(file => file.type === "chunk");
     return new Map(scripts.map(script => [script.name, script.fileName]));
   }
@@ -38,6 +40,36 @@ test("publishing a timestamp or a new article preserves unchanged bundles", asyn
   for (const name of ["react", "three.module", "immersive-blog-scene", "Contributions"]) {
     assert.ok(first.has(name), name);
     assert.equal(changed.get(name), first.get(name), name);
+  }
+});
+
+test("the Pages build pins both Three modules and retains a lazy same-origin fallback", async () => {
+  const { output } = await build({ mode: "cdn", logLevel: "error", build: { write: false } });
+  const html = output.find(file => file.fileName === "index.html").source;
+  const fallback = output.find(file => file.type === "chunk" && file.name === "three.module");
+  assert.ok(fallback && !html.includes(fallback.fileName));
+  assert.ok(output.some(file => file.type === "chunk" && file.dynamicImports.includes(fallback.fileName)));
+  const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(match => match[1].includes("unpkg.com"))[1];
+  const links = [];
+  const window = {};
+  const document = {
+    createElement: () => ({ relList: { supports: () => true }, integrity: "" }),
+    head: { appendChild: link => links.push(link) },
+  };
+  runInNewContext(source, { document, window, location: { hash: "#/contributions" }, setTimeout, clearTimeout });
+  assert.equal(links.length, 0);
+  const loading = window.__blogThree();
+  assert.equal(window.__blogThree(), loading);
+  assert.equal(links.length, 2);
+  links[0].onerror();
+  assert.equal(await loading, null);
+  const dir = new URL(".", import.meta.resolve("three"));
+  const { version } = JSON.parse(await readFile(new URL("../package.json", dir), "utf8"));
+  for (const [index, name] of ["three.core.min.js", "three.module.min.js"].entries()) {
+    const bytes = await readFile(new URL(name, dir));
+    assert.equal(links[index].href, "https://unpkg.com/three@" + version + "/build/" + name);
+    assert.equal(links[index].integrity, "sha384-" + createHash("sha384").update(bytes).digest("base64"));
   }
 });
 
