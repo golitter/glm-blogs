@@ -1,0 +1,57 @@
+Golemon Blogs · CDN 加载对比
+
+本目录仅用于测试提交 edb281d3df14b0d399de8bea8519a860105c3bb2 对应的 GitHub Pages 静态脚本。源代码和构建说明位于 .github/blog-app。
+两个脚本与该版本线上文件逐字节一致。测试页面使用 import map 将场景的 shared-COjg3Bwp.js、_blog-three-BkgxLtvP.js 指回同一版本的站点 assets/ 目录。Three.js 继续由站点的加载器管理。
+
+文件校验值
+immersive-blog-scene-BJtkebwU.js  sha384-irpTCmWLTxwDItYu2pe2NY+np/iTwlOSScX24RkRRLEYC3MxhnzlKPMJRogzGHjm
+react-CRneskmt.js  sha384-0g2BnmJe50um/bMYj6uJsWlgtUbp0GlB7xHgUAw8fFR+D9hN7C3aodHdWOYmYCbD
+
+Third-party notices for react-CRneskmt.js
+React 19.2.7, React DOM 19.2.7 and Scheduler 0.27.0
+React DOM includes Modernizr 3.0.0pre (Custom Build), MIT.
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party notices for immersive-blog-scene-BJtkebwU.js
+Three.js 0.185.1 addons
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
